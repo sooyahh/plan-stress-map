@@ -1,7 +1,7 @@
 {
- "git_commit": null,
- "git_dirty": null,
- "built_at": "2026-11-18T11:03:21+09:00",
+ "git_commit": "3ee4924",
+ "git_dirty": false,
+ "built_at": "2026-11-18T11:07:18+09:00",
  "files": {
   "ai/__init__.py": "e0589994ce12a3d3f9ad8c965b0e28355b28ac2684d14d1ef829e8917082c40b",
   "ai/causes.py": "3c88c85f0aeaead3074f7523487d06bda3cdccb51d70806e3e6244c2c70cdade",
@@ -20,7 +20,7 @@
   "model/loan.py": "9cc7fd0a032a99bbfe05bb6fdedec89f112b7bf8953f6db52c63cced6d9b5f34",
   "model/metrics.py": "1b1c1229ef9314388d5cc982e0672ba37ef407f72020265df1e43f437999c571",
   "model/pension_tax.py": "fda6d68fe15e24cbb80e418c5b247a6b33801b1d59b93d86486820246d5ebc51",
-  "run.py": "96c35003bfb05c0d5b656b8b7a802bc20b1f3cf9d10f678f624b4c490c553329",
+  "run.py": "375aa08d582386026ff89594d6ba02ee1189fc0a3c9ad2e3cdbce3b6da0511a9",
   "scenarios/01_status_quo.yaml": "dc8779d93cab6160164601a60652beba86a35658d0cfbcf932573e76818b276b",
   "scenarios/02_base_proposal.yaml": "5fc49e6807ba1d5ee691c1e5212b086e31c377bbfaa76676f6e752a5b3459f90",
   "scenarios/02a_home_2034.yaml": "7760b2388f116c1c81b27b4bc4d45cb2090f75c1837dcc41fca97c55cd96f323",
