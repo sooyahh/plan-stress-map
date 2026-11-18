@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "input-catalog.schema.json",
+  "title": "조건 시험 입력 카탈로그 v1.0",
+  "description": "GET /api/catalog 응답. 화면은 이 카탈로그 밖의 입력을 만들지 않는다. 값은 엔진 단위(율은 소수 0.02 = 2%, 금액은 원, 월은 'YYYY-MM'). 표시 변환은 display_units[unit]을 쓴다.",
+  "type": "object",
+  "required": ["contract_version", "stress_space_version", "default_scenario", "scenarios", "variables", "display_units", "failure", "gap_type", "notice"],
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {"const": "1.0"},
+    "stress_space_version": {"type": "string", "description": "ai/stress_space.yaml의 version"},
+    "default_scenario": {"type": "string", "description": "처음 선택할 시나리오 코드 (02_base_proposal)"},
+    "scenarios": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["code", "name", "description", "defaults"],
+        "additionalProperties": false,
+        "properties": {
+          "code": {"type": "string", "description": "요청의 scenario에 그대로 넣는 값"},
+          "name": {"type": "string", "description": "화면 제목 (시나리오 yaml의 name)"},
+          "description": {"type": "string"},
+          "defaults": {"$ref": "calculation-request.schema.json#/$defs/inputs", "description": "이 시나리오의 기본값 = 충격 없음. '기본값 복원'은 이 값으로 되돌린다"}
+        }
+      }
+    },
+    "variables": {
+      "type": "array",
+      "description": "8개 시험 변수. 순서 = 화면 표시 순서 = ai/stress_space.yaml 순서",
+      "items": {
+        "type": "object",
+        "required": ["code", "label", "short_label", "kind", "unit", "low", "high", "step", "nullable", "engine_path", "plus", "follows", "source_text", "source_status", "note"],
+        "additionalProperties": false,
+        "properties": {
+          "code": {"enum": ["gap_start", "gap_months", "reemployment_ratio", "gap_extra_spending", "inflation", "housing_growth", "real_income_gap", "home_price"]},
+          "label": {"type": "string"},
+          "short_label": {"type": "string"},
+          "kind": {"enum": ["month", "int", "won", "float"], "description": "값 형식. month = 'YYYY-MM' 문자열, int·won = 정수, float = 실수"},
+          "unit": {"enum": ["month", "int", "won", "ratio", "pct_point"], "description": "표시 단위 키 (display_units)"},
+          "low": {"type": ["number", "string"], "description": "최솟값(포함). month면 'YYYY-MM'"},
+          "high": {"type": ["number", "string"], "description": "최댓값(포함)"},
+          "step": {"type": ["number", "null"], "description": "입력 간격 제안(엔진 단위, AI 제안). month는 null = 1개월"},
+          "nullable": {"type": "boolean", "description": "true면 null 허용 (gap_start: 공백 기간 0일 때만)"},
+          "engine_path": {"type": "string", "description": "참고용. 요청에 경로를 보내지 않는다"},
+          "plus": {"type": ["string", "null"], "description": "엔진 값 = 이 값 + plus 변수 값 (real_income_gap → + inflation)"},
+          "follows": {
+            "type": "array",
+            "description": "이 변수와 함께 움직이는 엔진 값. 엔진 값 = 이 변수 값 + offset",
+            "items": {
+              "type": "object",
+              "required": ["path", "offset"],
+              "additionalProperties": false,
+              "properties": {"path": {"type": "string"}, "offset": {"type": "number"}}
+            }
+          },
+          "source_text": {"type": "string", "description": "stress_space.yaml의 source 원문. 그대로 표시"},
+          "source_status": {"enum": ["unverified", "proposed", "confirmed"], "description": "v1.0에서는 모두 unverified. 화면이 임의로 바꾸지 않는다"},
+          "note": {"type": "string", "description": "입력 옆 안내 문장"}
+        }
+      }
+    },
+    "display_units": {
+      "type": "object",
+      "description": "표시값 = 엔진 값 × scale, 뒤에 suffix",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["scale", "suffix"],
+        "additionalProperties": false,
+        "properties": {"scale": {"type": "number"}, "suffix": {"type": "string"}}
+      }
+    },
+    "failure": {
+      "type": "object",
+      "required": ["cash_floor", "definition"],
+      "additionalProperties": false,
+      "properties": {"cash_floor": {"type": "number"}, "definition": {"type": "string"}}
+    },
+    "gap_type": {"const": "leave", "description": "소득 공백 = 휴직(퇴사 아님). 스톡옵션 권리 소멸은 시험하지 않는다"},
+    "notice": {"type": "string", "description": "모든 결과 화면에 고정 표시할 안내"}
+  }
+}

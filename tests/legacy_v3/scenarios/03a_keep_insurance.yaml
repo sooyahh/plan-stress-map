@@ -1,0 +1,5 @@
+name: 대안 A - 보험 유지
+description: 기본 제안에서 저축성보험만 유지
+base_scenario: 02_base_proposal
+overrides:
+  plan: {cancel_savings_policy: false, cancel_month: null}

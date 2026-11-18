@@ -1,0 +1,302 @@
+# 가정값 단일 원본 (기준: 2차 회의 사전 검토안 v2, 2026-10-15 / 2026-10-29 엑셀 v2 팀 결정 반영 [DECISIONS D-017])
+# 2026-11-08: 11-07 팀 최종안(docs/팀원설계안/20261107_1948_AFPK_재무설계_최종안.docx) 기준으로 옮김 [D-041].
+#   base = 고객 현황·희망(자가 2034, 노후 300만), 02 = 최종안 권고(2035 매입, 노후 290만, 정기보험, 저축보험 2028-01 해지).
+#   이전 base는 tests/legacy_v3/base.yaml (엑셀 v2·v3 대조용)
+# - 금액 단위: 원(KRW). 비율: 소수 (0.02 = 2%)
+# - 모든 값은 예측이 아닌 "시험 입력"이다.
+# - 값을 바꾸면 커밋 메시지(또는 ai_log)에 변경 이유를 남긴다.
+# - status: confirmed(팀 확정) / proposed(제안, 회의 전) / unverified(출처 확인 필요)
+
+meta:
+  version: v3-final
+  source: docs/팀원설계안/20261107_1948_AFPK_재무설계_최종안.docx
+  calc_rules: final_2611   # 11-07 최종안 계산 방식 [D-041]: 여유현금 이자 매달(월 환산), 연금계좌 3개 월 복리, 공적·사적연금 세금,
+                           # 은퇴 후 12개월 안전자금 아래로 내려가면 인출 순서대로 보충, 안전자금 = 필수 반복지출 전체. 키를 지우면 엑셀 v2·v3 방식
+  status: proposed
+  start: 2026-10        # 상담 기준월
+  base_month_flow: false  # false = 기초 잔액이 기준월 말 값(10월 수입·지출 0, 11월부터 계산). 엑셀 v3 `시작월CF반영`=0. true = 엑셀 v2 방식(10월 1일 잔액 + 10월 흐름) [D-037]
+  end_age: 95
+
+client:
+  birth_year: 1994      # 2026년 32세
+  age_at_start: 32
+  occupation: 스타트업 사업운영 매니저 3년차
+  risk_profile: 안정형
+  retirement_age: 65
+
+income:
+  client_net_monthly: 3_800_000      # 월 실수령
+  client_gross_annual: 56_000_000    # 연 총급여 (세전·세후는 각각의 입력, 역산값 아님)
+
+spending_monthly:                    # 현재 월 지출 (합계 250만)
+  rent: 500_000
+  maintenance: 100_000
+  food: 450_000
+  telecom: 50_000
+  car_transport: 250_000
+  hobby: 150_000
+  events_misc: 500_000
+  insurance: 450_000                 # 보장성 15만 + 저축성 30만 (최종안: 215만 + 저축보험 30만) [D-041]. 이전 35만
+
+assets:
+  deposit_demand: 5_000_000          # 입출금, 즉시 사용, 세후 0%
+  deposit_a:
+    amount: 10_000_000
+    maturity: 2026-12
+    term_months: 12                  # 약정 기간(가입 2026-01, 엑셀 예금보험). 만기 이자 = 원금 × 금리 × 12/12 [SPEC D23, D-022]
+    rate_after_tax: 0.02
+    early_termination_rate: 0.005    # 중도해지 이율(세후). 시험값, 실제 상품 조건 아님 [D-017]
+  deposit_b:
+    amount: 10_000_000
+    maturity: 2027-06
+    term_months: 12                  # 약정 기간(가입 2026-07, 엑셀 예금보험) [SPEC D23, D-022]
+    rate_after_tax: 0.02
+    early_termination_rate: 0.005    # 중도해지 이율(세후). 시험값 [D-017]
+  stocks_domestic: 5_000_000
+  rent_deposit: 20_000_000           # 월세 보증금
+  car_value: 20_000_000
+  insurance_surrender_value: 6_600_000  # 최종안 재무상태표: 2025-01~2026-10 22회 납입원가 660만 (해약환급가치 아님) [D-041]. 이전 400만
+  dc_pension_balance: 12_000_000
+  # 총자산 86_000_000 (스톡옵션 제외)
+
+liabilities:
+  credit_loan:
+    balance: 10_000_000
+    annual_rate: 0.06
+    remaining_months: 36
+    method: annuity                  # 원리금균등, 월말 상환
+    prepayment_fee: 0
+
+insurance:
+  protection:                        # 보장성 합계 15만
+    medical_indemnity: 30_000
+    health: 80_000
+    accident: 25_000
+    driver: 15_000
+  savings_policy:
+    monthly_premium: 300_000         # 2025-01 가입, 36회 납입(2027-12까지) [D-041]
+    paid_to_date: 6_600_000          # 2026-10 말 22회
+    surrender_value: 6_600_000       # 재무상태표 값 = 납입원가 (assets.insurance_surrender_value와 같게)
+    refund_at_cancel: 10_861_217     # 해지 시 세후 환급금 고정값: 삼성생명 인터넷저축보험 3년 예시 10,872,360 − 보험차익 72,360 × 15.4% (최종안 각주 1·2). null이면 적립 추정
+  term_life:                         # 정기보험 (최종안 권고, 02에서 켬). 고정 명목, 안전자금 계산에 포함 [D-041]
+    monthly: 0
+    start: 2030-01
+    end: 2059-12
+
+pension:
+  personal_pension_monthly: 0        # 현재 미납입
+  dc_employer_rate: 0.08333333333333333  # 연 임금총액의 1/12 [고용노동부, 출처 3]. float로 정확히 1/12 (이전 0.0833333은 엑셀과 연 약 1.9원 차이) [SPEC D21, D-022]
+  dc_return: 0.03
+  withdrawal_tax_rate: 0.044         # 연금 인출 세율. 연금소득세 3.3~5.5% 중간값 가정, status: unverified [D-017]
+  public:                            # 공적연금 [D-017]. 미확인 추정치 → 국민연금공단·공무원연금공단 예상액으로 교체 대상
+    include: true
+    client_monthly_present_value: 1_000_000    # 국민연금 본인 (2026년 구매력, 세전) status: unverified
+    spouse_monthly_present_value: 1_800_000    # 배우자 공무원연금 (2026년 구매력, 세전). 최종안 모의 산정 181.55만 → 계획 180만 [D-041]. 이전 150만. status: unverified
+    start_age: 65                              # 아래 시작월이 없을 때만 씀
+    client_start: 2059-01                      # 본인 65세
+    spouse_start: 2059-07                      # 배우자 2054-06 정년퇴직 후 정상 연금 개시 (최종안, 공무원연금법 개시연령) [D-041]
+  tax:                               # calc_rules final_2611에서만 사용. 현행 명목 구간·공제액을 미래에도 유지 (최종안 각주 13·14) status: unverified [D-041]
+    pension_income_deduction:        # 소득세법 제47조의2 연금소득공제 [구간 상한, 앞 구간까지 공제액, 초과분 공제율]
+      - [3_500_000, 0, 1.0]
+      - [7_000_000, 3_500_000, 0.4]
+      - [14_000_000, 4_900_000, 0.2]
+      - [null, 6_300_000, 0.1]
+    pension_income_deduction_cap: 9_000_000
+    basic_deduction: 1_500_000       # 본인 기본공제 (사람별)
+    elderly_age: 70
+    elderly_deduction: 1_000_000     # 경로우대 추가공제
+    income_tax_brackets:             # 소득세법 제55조 기본세율 [과세표준 상한, 세율]
+      - [14_000_000, 0.06]
+      - [50_000_000, 0.15]
+      - [88_000_000, 0.24]
+      - [150_000_000, 0.35]
+      - [300_000_000, 0.38]
+      - [500_000_000, 0.40]
+      - [1_000_000_000, 0.42]
+      - [null, 0.45]
+    local_tax_rate: 0.1              # 지방소득세 = 소득세 × 10%
+    private_rates:                   # 사적연금 연금소득세(지방세 포함) [이 나이 이상, 세율]
+      - [0, 0.055]
+      - [70, 0.044]
+      - [80, 0.033]
+    separate_threshold: 15_000_000   # 사람별 연간 사적연금 과세대상이 넘으면 그해 전체 16.5% 분리과세 (최종안)
+    separate_rate: 0.165
+    retirement_tax_rate: 0.036002    # DC 이연퇴직소득세율(지방세 포함). 최종안 값(근속 36년·2058 말 잔액), 엔진이 계산하지 않음
+    retirement_ratios:               # 퇴직급여 재원 실제 수령연차별 비율 [이 연차 이상, 비율]
+      - [1, 0.7]
+      - [11, 0.6]
+      - [21, 0.5]
+    withdrawal_limit_start_year: 2059   # 연금수령 개시 신청 = 한도 1년차
+    withdrawal_limit_years: 10          # 한도 = 연초 평가액 ÷ (11 − 연차) × 120%, 10년차까지
+    withdrawal_limit_factor: 1.2
+
+life_events:
+  marriage:
+    year: 2028
+    client_cost: 12_000_000
+    spouse_cost: 10_000_000
+  spouse:
+    birth_year: 1994                 # 동갑 (최종안)
+    retire_month: 2054-06            # 60세 정년퇴직 (국가공무원법 제74조, 상반기 출생 가정). 이후 급여·연금저축 납입 없음 [D-041]
+    pay_steps:                       # 7급 정기 호봉 상승 (승진 미반영). 2028 = 6호봉, 31호봉 상한. 여기에 spouse_income_growth(일반 인상 1.5%)를 곱함 [D-041]
+      start_step: 6
+      max_step: 31
+      table:                         # 2026 인사혁신처 일반직 7급 월 봉급(원), https://www.mpm.go.kr/mpm/info/resultPay/bizSalary/2026/ (2026-11-08 확인)
+        1: 2_317_100
+        2: 2_367_900
+        3: 2_423_800
+        4: 2_485_200
+        5: 2_567_100
+        6: 2_682_600
+        7: 2_798_700
+        8: 2_915_800
+        9: 3_027_100
+        10: 3_133_300
+        11: 3_233_400
+        12: 3_331_900
+        13: 3_425_300
+        14: 3_514_500
+        15: 3_599_900
+        16: 3_680_600
+        17: 3_758_100
+        18: 3_832_100
+        19: 3_902_000
+        20: 3_968_400
+        21: 4_031_800
+        22: 4_091_600
+        23: 4_149_600
+        24: 4_204_500
+        25: 4_256_500
+        26: 4_306_500
+        27: 4_348_700
+        28: 4_388_000
+        29: 4_426_100
+        30: 4_462_400
+        31: 4_496_500
+    net_monthly_at_marriage: 2_500_000
+    gross_annual_at_marriage: 35_000_000
+    cash_before_marriage: 30_000_000
+    job: 7급 공무원
+  jeonse:
+    year: 2029
+    deposit: 240_000_000
+    own_funds: 75_000_000            # 보증금 − 대출 (기존 보증금 2,000만 포함)
+    loan: 165_000_000                # 엑셀 v3: 2.4억 유지 시 입주 직후 6개월 안전자금 + 예비비를 지키는 최소 대출 약 1.61억 → 1.65억 [D-037]. 이전 1.5억
+    loan_rate: 0.045                 # 이자만 납부, 자가 이전 시 원금 상환
+    moving_reserve: 2_000_000        # 이사·중개·보증료 예비비. 엑셀 v3 방식 안전자금 여유 지표에만 씀 [D-037]
+    moving_cost_cash: 2_000_000      # 이사·중개·보증료를 2029-01 현금에서 실제로 뺌 (최종안: 보증금 차액과 이사비 5,700만) [D-041]
+  child:
+    count: 2                         # 최종안: 2030 첫째·2033 둘째 [D-041]. 이전 1명
+    birth_years: [2030, 2033]
+    initial_cost: 5_000_000          # 2026년 구매력, 출산연도 1월
+    initial_cost_inflate: true       # 출산 초기비에 물가 반영 (최종안) [D-041]
+    tuition_months: [1]              # 등록금을 각 학년 1월에 한 번에 (최종안 보수적 가정) [D-041]. 이전 [3, 9]
+    spouse_parental_leave_months: 12
+    spouse_net_during_leave: 1_500_000
+  home_purchase:
+    year: 2034                       # 고객 희망. 최종안 권고(02)는 2035 [D-041]
+    price_present_value: 400_000_000
+    price_ratio: 1.0                 # 실제 집값 ÷ 매입 예산(위 값). 계획 붕괴 지도의 집값 변수가 흔드는 값 [D-041]. 기본 1
+    mortgage_rate: 0.045
+    mortgage_years: 30
+    max_ltv: 0.6                     # 주담대 = 매입가 × 60%, 매입연도 1월 실행. 가정, 대출 규제 미확인 [D-017]
+    acquisition_cost_rate: 0.015     # 취득세·중개 등 부대비용. 가정 [D-017]
+    maintenance_monthly: 200_000     # 자가 관리비·보유세 (2026년 현재가치). 가정 [D-017]
+  parent_support:
+    from_age: 40
+    monthly_present_value: 200_000
+    end_year: 2058                   # 미정 → 은퇴 전까지로 가정 [D-017]
+  retirement:
+    couple_monthly_spending_present_value: 3_000_000   # 고객 희망. 최종안 권고(02)는 290만 [D-041]
+    maintenance_insurance_separate: true   # 은퇴 후 관리비·보유세 20만과 부부 보장성 30만을 기본생활비와 별도로 더함 (최종안 확인, 290 + 20 + 30 = 340만) [D-041]
+
+post_marriage:
+  household_spending_monthly: 3_200_000   # 출산 전, 주거비·부부 보장성보험 30만 포함. 2026년 가격 기준, 이후 물가 적용 [D-015]
+  # 위 합계의 구성 [D-016]: 주거 몫 + 보험 몫 <= 합계이고 나머지는 기타 생활비. 값은 제안(미확정)
+  rent_monthly: 500_000                   # 주거 몫 월세 (기획안 "기존 주거비" = 현재 월세 50만). 전세 이전 시 제외
+  maintenance_monthly: 100_000            # 주거 몫 관리비 (현재 관리비 10만). 전세 이전 시 제외
+  protection_insurance_monthly: 300_000   # 부부 보장성보험 (기획안 §7)
+  jeonse_maintenance_monthly: 100_000     # 전세 이전 후 새 관리비. 임시값, 근거 없음 (SPEC D7)
+  personal_pension_each: 200_000          # 부부 각 20만
+
+child_costs_monthly:                 # 2026년 현재가치, 가계 기본생활비와 별도
+  - {ages: [0, 6],   living: 400_000, education: 200_000}
+  - {ages: [7, 12],  living: 400_000, education: 400_000}
+  - {ages: [13, 15], living: 400_000, education: 600_000}
+  - {ages: [16, 18], living: 400_000, education: 800_000}
+  - {ages: [19, 22], living: 500_000, education: 0, tuition_annual: 8_000_000}
+
+stock_option:
+  grant: 2023-10
+  shares: 2_000
+  strike: 10_000
+  exercise_window: [2027-01, 2029-12]
+  lot_size: 100
+  fmv_at_exercise: 20_000            # 행사 시 인정가치 예시
+  tax_exempt_assumed: true           # 벤처 비과세 요건 충족 가정 [국세청, 출처 1] status: unverified
+  exercise_shares: 0                 # 기본안: 미구매
+  exercise_month: 2029-01            # 행사(구매) 월. exercise_window 안, 판매일 이전 [DECISIONS D-010]. 판매는 sale_year 12월
+  sale_year: 2029
+  sale_price: 30_000
+  transaction_cost_rate: 0.005       # 보수적 가정, 실제 세율 아님
+
+economy:
+  client_income_growth: 0.02
+  spouse_income_growth: 0.015
+  inflation: 0.02
+  education_inflation: 0.02
+  housing_growth: 0.02
+  deposit_return_after_tax: 0.02
+  invest_return_after_tax: 0.04
+  pension_return: 0.03
+  car_replacement:
+    every_years: 10
+    cost_present_value: 20_000_000
+    first_year: 2039                 # 최종안: 2039·2049·2059년 교체 [D-041]. 이전 2036
+    month: 12                        # 교체월 (최종안 12월) [D-041]. 이전 1월
+    last_age: 65                     # 2069 교체 보류 (최종안) [D-041]. 이전 75
+    disposal_value: 0                # 기존 차량 처분액. 별도 추정 전 0 [D-017]
+
+plan:                                # 기본 제안(scenarios에서 덮어씀)
+  cancel_savings_policy: false
+  cancel_month: null
+  loan_prepayment:
+    amount: 0
+    month: null
+  emergency_fund_target: 0            # 0 = 자동: (생활비 + 주거 + 보장성 보험 + 다음 달 대출 상환) × emergency_fund_months [D-017]. 직접 입력하면 그 값. (이전 값 1,400만은 500만 상환안 기준)
+  emergency_fund_months: 6
+  retirement_fund_months: 12          # 은퇴 후 안전자금 = 필수지출 12개월분. calc_rules final_2611에서만 사용 [D-041]
+  personal_pension_monthly: 0
+
+shocks:                              # 시험용 충격. 기본값 = "충격 없음". scenarios에서 덮어씀
+  income_gap:                        # months 0 = 소득 공백 없음. 유형: 05a 휴직(separation false) / 05b 퇴사 후 재취업 / 05c 조기은퇴 후 재취업 [D-012, D-017]
+    who: client
+    start: null
+    months: 0
+    separation: false                # true = 퇴사 (공백 시작이 행사 월보다 앞서면 스톡 권리 소멸, D-014)
+    reemployment_income_ratio: 1.0   # 복귀·재취업 후 소득 ÷ 공백 직전 경로 소득
+    extra_spending_monthly: 0        # 이직 준비 추가지출 (05b에서 30만, 가정)
+    health_insurance_monthly: 0      # 퇴사 후 지역건강보험료 (05b·05c에서 15만, 가정). 실업급여는 미반영
+    severance_cash_out: 0            # 퇴직금(IRP) 현금화액. 55세 미만은 IRP 이전 원칙 → 0
+  education_cost_multiplier: 1.0     # 자녀 education·tuition_annual 배수 (living은 제외)
+
+tax_credit:                          # 세액공제 [D-007, D-017]. 현금흐름에는 넣지 않고 참고 지표로만 계산
+  as_cash_inflow: false
+  client_pension_rate: 0.12          # 총급여 5,600만 > 5,500만, 소득세 기준 [출처 4]
+  spouse_pension_rate: 0.15          # 배우자 총급여 3,500만 ≤ 5,500만, 소득세 기준 [출처 4]
+  pension_limit_each: 6_000_000
+  rent_rate: 0.15                    # outputs/20261016_excel_feedback/월세_연금계좌_세액공제_공식확인.md
+  rent_limit: 10_000_000
+
+child_benefits:                      # 부모급여·아동수당 [D-017]. 자격 확인 전 기본 재원에서 제외
+  include: false
+  parent_benefit_age0_annual: 12_000_000   # 2025년 제도 참고값
+  parent_benefit_age1_annual: 6_000_000    # 2025년 제도 참고값
+  child_allowance_annual: 1_200_000
+  child_allowance_last_age: 7
+
+sources:
+  1: https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7865&mi=2303
+  2: https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?bbsId=1028&mi=2201&nttSn=1353905
+  3: https://1350.moel.go.kr/rtmview.do?id=1000325208
+  4: https://j.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7875&mi=6439

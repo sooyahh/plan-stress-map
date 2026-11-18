@@ -1,0 +1,12 @@
+﻿variable,direction,base,end,end_fail,threshold,fail_type,fail_cause,recent_event,first_fail_month
+reemployment_ratio,low,1.0,0.8,False,,,,,
+reemployment_ratio,high,1.0,1.3,False,,,,,
+gap_extra_spending,high,0,450000,False,,,,,
+inflation,low,0.02,0.01,False,,,,,
+inflation,high,0.02,0.04,False,,,,,
+housing_growth,low,0.02,0.0,False,,,,,
+housing_growth,high,0.02,0.05,True,0.046762695312500005,home,home,,2035-01
+real_income_gap,low,0.0,-0.02,True,-0.010234374999999999,other,drift,,2058-12
+real_income_gap,high,0.0,0.01,False,,,,,
+home_price,low,1.0,0.8,False,,,,,
+home_price,high,1.0,1.2,False,,,,,

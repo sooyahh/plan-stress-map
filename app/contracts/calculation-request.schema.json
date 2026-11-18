@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "calculation-request.schema.json",
+  "title": "조건 시험 계산 요청 v1.0",
+  "description": "POST /api/calculate 본문. 키 3개만 허용. 범위·월 형식·gap_start null 규칙은 서버가 다시 검사한다(카탈로그 low·high 기준).",
+  "type": "object",
+  "required": ["contract_version", "scenario", "inputs"],
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {"const": "1.0"},
+    "scenario": {"enum": ["02a_home_2034", "02_base_proposal", "02c_home_2034_360m"]},
+    "inputs": {"$ref": "#/$defs/inputs"}
+  },
+  "$defs": {
+    "month": {"type": "string", "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"},
+    "inputs": {
+      "type": "object",
+      "description": "8개 시험 변수 전부. 엔진 단위(율은 소수, 금액은 원)",
+      "required": ["gap_start", "gap_months", "reemployment_ratio", "gap_extra_spending", "inflation", "housing_growth", "real_income_gap", "home_price"],
+      "additionalProperties": false,
+      "properties": {
+        "gap_start": {"anyOf": [{"$ref": "#/$defs/month"}, {"type": "null"}], "description": "소득 공백 시작월. gap_months = 0일 때만 null 허용"},
+        "gap_months": {"type": "integer", "description": "소득 공백 기간(개월). 0 = 공백 없음"},
+        "reemployment_ratio": {"type": "number", "description": "복귀 후 소득 ÷ 공백 직전 경로 소득 (1.0 = 같음)"},
+        "gap_extra_spending": {"type": "integer", "description": "공백 중 월 추가지출(원)"},
+        "inflation": {"type": "number", "description": "물가상승률 (0.02 = 2%)"},
+        "housing_growth": {"type": "number", "description": "주택가격 상승률"},
+        "real_income_gap": {"type": "number", "description": "실질 소득 차이 = 고객 소득 증가율 − 물가 (−0.01 = −1%p)"},
+        "home_price": {"type": "number", "description": "실제 집값 ÷ 이 안의 매입 예산(2026년 가격 기준) 비율, 1 = 예산대로. 실제 매입가(원)는 응답 applied의 home_price_actual (D-041, 이전: 원 단위 매입가)"}
+      }
+    }
+  }
+}

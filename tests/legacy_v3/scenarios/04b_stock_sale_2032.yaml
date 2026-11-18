@@ -1,0 +1,5 @@
+name: 주식보상 - 2,000주 행사, 판매 2032
+description: 기본 제안에서 스톡 2,000주 행사(2029-01), 판매 2032년(주당 3만). 엑셀 시나리오비교 ⑥ [D-010, D-024]
+base_scenario: 02_base_proposal
+overrides:
+  stock_option: {exercise_shares: 2_000, sale_year: 2032}

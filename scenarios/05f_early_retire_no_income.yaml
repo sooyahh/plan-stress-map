@@ -1,0 +1,10 @@
+name: 불리한 상황 F - 조기은퇴 후 소득 없음
+description: 55세(2049-01)에 퇴사하고 은퇴(2059)까지 소득 없음 = 120개월 공백, 지역건보료 월 15만. 엑셀 시나리오비교 ⑭(공백유형 3, 조기은퇴_재취업 0) [D-024]
+base_scenario: 02_base_proposal
+overrides:
+  shocks:
+    income_gap:
+      start: 2049-01
+      months: 120                     # 2049-01 ~ 2058-12 (은퇴 전 마지막 달)
+      separation: true
+      health_insurance_monthly: 150_000

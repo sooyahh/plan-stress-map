@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "calculation-response.schema.json",
+  "title": "조건 시험 계산 응답 v1.0",
+  "description": "POST /api/calculate 응답. status = ok(HTTP 200) 또는 error(HTTP 400 입력 오류 / 500 엔진 오류). 금액은 원 단위 반올림 정수.",
+  "oneOf": [{"$ref": "#/$defs/ok"}, {"$ref": "#/$defs/error"}],
+  "$defs": {
+    "won": {"type": "integer"},
+    "won_or_null": {"type": ["integer", "null"]},
+    "month": {"type": "string", "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"},
+    "month_or_null": {"anyOf": [{"$ref": "#/$defs/month"}, {"type": "null"}]},
+    "cause": {"enum": ["jeonse", "home", "car", "tuition", "birth", "marriage", "gap", "spouse_leave", "stock", "drift", "other", null]},
+
+    "error": {
+      "type": "object",
+      "required": ["contract_version", "status", "error"],
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {"const": "1.0"},
+        "status": {"const": "error"},
+        "error": {
+          "type": "object",
+          "required": ["code", "message", "field"],
+          "additionalProperties": false,
+          "properties": {
+            "code": {"enum": ["invalid_request", "unknown_key", "contract_version_mismatch", "unknown_scenario", "missing_input", "invalid_month", "invalid_type", "out_of_range", "engine_error", "not_found"],
+                     "description": "engine_error = HTTP 500, not_found = 404(서버: 없는 경로), invalid_request는 400·405(메서드)·413(본문 크기), 나머지는 400"},
+            "message": {"type": "string", "description": "사람이 읽는 한국어 메시지"},
+            "field": {"type": ["string", "null"], "description": "문제 된 입력 이름 (입력 칸 강조용)"}
+          }
+        }
+      }
+    },
+
+    "ok": {
+      "type": "object",
+      "required": ["contract_version", "status", "scenario", "inputs", "applied", "verdict", "first_shortfall", "emergency_after_move", "retirement", "events", "monthly", "annual", "engine_checks", "surrogate", "meta", "notice"],
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {"const": "1.0"},
+        "status": {"const": "ok"},
+        "scenario": {
+          "type": "object", "required": ["code", "name"], "additionalProperties": false,
+          "properties": {"code": {"type": "string"}, "name": {"type": "string"}}
+        },
+        "inputs": {"$ref": "calculation-request.schema.json#/$defs/inputs", "description": "요청에서 받은 8개 값 그대로"},
+        "applied": {
+          "type": "array",
+          "description": "엔진에 실제로 들어간 값 (ai/space.py apply() 뒤). scenario_default = 충격 없는 시나리오 값. gap_months = 0이면 gap_start는 계산에 쓰이지 않는다(화면에서 숨김). home_price_actual은 매입 연도 실제 가격(엔진 경로 없음)",
+          "items": {
+            "type": "object",
+            "required": ["key", "label", "engine_path", "unit", "value", "scenario_default"],
+            "additionalProperties": false,
+            "properties": {
+              "key": {"enum": ["client_income_growth", "inflation", "education_inflation", "spouse_income_growth", "housing_growth", "gap_start", "gap_months", "separation", "reemployment_income_ratio", "gap_extra_spending", "home_price_present_value", "home_price_ratio", "home_price_actual"]},
+              "label": {"type": "string"},
+              "engine_path": {"type": ["string", "null"]},
+              "unit": {"enum": ["ratio", "month", "int", "bool", "won"]},
+              "value": {"type": ["number", "string", "boolean", "null"]},
+              "scenario_default": {"type": ["number", "string", "boolean", "null"]}
+            }
+          }
+        },
+        "verdict": {
+          "type": "object",
+          "required": ["failed", "label", "cash_floor", "criterion", "min_cash", "min_cash_month", "margin_from", "margin", "margin_month"],
+          "additionalProperties": false,
+          "properties": {
+            "failed": {"type": "boolean", "description": "true = 은퇴 전 현금 부족 발생"},
+            "label": {"enum": ["계획 유지", "현금 부족 발생"]},
+            "cash_floor": {"type": "number"},
+            "criterion": {"type": "string"},
+            "min_cash": {"$ref": "#/$defs/won", "description": "은퇴 전 최저 월말 현금 (상담 시점부터)"},
+            "min_cash_month": {"$ref": "#/$defs/month"},
+            "margin_from": {"$ref": "#/$defs/month", "description": "충격 범위 시작월. 아래 margin의 기준"},
+            "margin": {"$ref": "#/$defs/won", "description": "margin_from부터 은퇴 전까지 최저 월말 현금 (붕괴 지도의 학습 대상, D-026)"},
+            "margin_month": {"$ref": "#/$defs/month"}
+          }
+        },
+        "first_shortfall": {
+          "description": "처음 현금이 cash_floor 아래로 내려간 달과 원인 (ai/causes.py, D-028). 부족이 없으면 null",
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "required": ["month", "fail_type", "fail_type_label", "cause", "cause_label", "trigger_won", "recent_event", "recent_event_label", "recent_event_month", "net_12m_before"],
+              "additionalProperties": false,
+              "properties": {
+                "month": {"$ref": "#/$defs/month"},
+                "fail_type": {"enum": ["jeonse", "home", "other"], "description": "부족이 난 해가 전세 이전 해 / 자가 매입 해 / 그 밖"},
+                "fail_type_label": {"type": "string"},
+                "cause": {"$ref": "#/$defs/cause"},
+                "cause_label": {"type": "string"},
+                "trigger_won": {"$ref": "#/$defs/won_or_null", "description": "그 달 가장 크게 나빠진 항목의 전달 대비 변화(원)"},
+                "recent_event": {"$ref": "#/$defs/cause", "description": "원인이 gap·drift일 때 직전 12개월 안의 가장 큰 생애 사건"},
+                "recent_event_label": {"type": ["string", "null"]},
+                "recent_event_month": {"$ref": "#/$defs/month_or_null"},
+                "net_12m_before": {"$ref": "#/$defs/won_or_null", "description": "직전 12개월 순현금흐름 합계"}
+              }
+            }
+          ]
+        },
+        "emergency_after_move": {
+          "type": "object",
+          "description": "전세·자가 이전 직후 비상자금 (AGENTS.md 4장 D-018 예외 표시). 목표 식은 D-024 기준",
+          "required": ["jeonse", "home"],
+          "additionalProperties": false,
+          "properties": {
+            "jeonse": {"$ref": "#/$defs/emergency"},
+            "home": {"$ref": "#/$defs/emergency"}
+          }
+        },
+        "retirement": {
+          "type": "object",
+          "required": ["retire_year", "retire_age", "retire_month", "pension_depleted_age", "final_cash", "final_net_worth"],
+          "additionalProperties": false,
+          "properties": {
+            "retire_year": {"type": "integer"},
+            "retire_age": {"type": "integer"},
+            "retire_month": {"$ref": "#/$defs/month", "description": "은퇴 첫 달. 판정 기간은 이 달 전까지"},
+            "pension_depleted_age": {"type": ["integer", "null"]},
+            "final_cash": {"$ref": "#/$defs/won"},
+            "final_net_worth": {"$ref": "#/$defs/won"}
+          }
+        },
+        "events": {
+          "type": "array",
+          "description": "월별 차트 표시용 생애 사건 (엔진 결과에서 뽑음, 월 순)",
+          "items": {
+            "type": "object",
+            "required": ["month", "kind", "label", "won"],
+            "additionalProperties": false,
+            "properties": {
+              "month": {"$ref": "#/$defs/month"},
+              "kind": {"enum": ["marriage", "jeonse", "birth", "home", "car", "stock", "tuition", "gap", "retirement", "other"]},
+              "label": {"type": "string"},
+              "won": {"$ref": "#/$defs/won_or_null", "description": "그 사건의 지출(원). gap·retirement는 null"}
+            }
+          }
+        },
+        "monthly": {
+          "type": "object",
+          "description": "월별 경로, 열 단위 배열 (모든 배열 길이 같음). 상담 월부터 95세 말까지",
+          "required": ["month", "cash", "net_cashflow", "client_income", "spouse_income", "event_outflow", "emergency_target"],
+          "additionalProperties": false,
+          "properties": {
+            "month": {"type": "array", "items": {"$ref": "#/$defs/month"}},
+            "cash": {"type": "array", "items": {"$ref": "#/$defs/won"}, "description": "월말 현금"},
+            "net_cashflow": {"type": "array", "items": {"$ref": "#/$defs/won"}},
+            "client_income": {"type": "array", "items": {"$ref": "#/$defs/won"}},
+            "spouse_income": {"type": "array", "items": {"$ref": "#/$defs/won"}},
+            "event_outflow": {"type": "array", "items": {"$ref": "#/$defs/won"}, "description": "일회성 지출(결혼·주거 이동·출산·차량 등)"},
+            "emergency_target": {"type": "array", "items": {"$ref": "#/$defs/won_or_null"}, "description": "비상자금 목표 (없는 기간은 null)"}
+          }
+        },
+        "annual": {
+          "type": "array",
+          "description": "연도별 요약 표",
+          "items": {
+            "type": "object",
+            "required": ["year", "age", "inflow_total", "outflow_total", "net_cashflow", "cash_end", "pension_end", "debt_total", "net_worth"],
+            "additionalProperties": false,
+            "properties": {
+              "year": {"type": "integer"}, "age": {"type": "integer"},
+              "inflow_total": {"$ref": "#/$defs/won"}, "outflow_total": {"$ref": "#/$defs/won"},
+              "net_cashflow": {"$ref": "#/$defs/won"}, "cash_end": {"$ref": "#/$defs/won"},
+              "pension_end": {"$ref": "#/$defs/won"}, "debt_total": {"$ref": "#/$defs/won"},
+              "net_worth": {"$ref": "#/$defs/won"}
+            }
+          }
+        },
+        "engine_checks": {"type": "array", "items": {"type": "string"}, "description": "엔진 불변식 위반. 비어 있지 않으면 화면에 경고"},
+        "surrogate": {"type": "null", "description": "예약 필드 (대리모형 예측, 선택 기능). v1.0은 항상 null — AI 예측 문장을 표시하지 않는다"},
+        "meta": {
+          "type": "object",
+          "required": ["engine_version", "stress_space_version", "assumptions_version", "computed_at", "git_commit", "git_dirty", "elapsed_ms"],
+          "additionalProperties": false,
+          "properties": {
+            "engine_version": {"type": "string"},
+            "stress_space_version": {"type": "string"},
+            "assumptions_version": {"type": ["string", "null"], "description": "base.yaml meta.version"},
+            "computed_at": {"type": "string", "description": "계산 시각 (ISO 8601, +09:00)"},
+            "git_commit": {"type": ["string", "null"]},
+            "git_dirty": {"type": ["boolean", "null"], "description": "true면 커밋 안 된 변경이 있는 코드로 계산"},
+            "elapsed_ms": {"type": "number"}
+          }
+        },
+        "notice": {"type": "string"}
+      }
+    },
+
+    "emergency": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": ["month", "emergency_target", "cash", "gap_after_move", "restored_month"],
+          "additionalProperties": false,
+          "properties": {
+            "month": {"$ref": "#/$defs/month", "description": "이전한 달"},
+            "emergency_target": {"$ref": "#/$defs/won"},
+            "cash": {"$ref": "#/$defs/won", "description": "이전한 달 월말 현금"},
+            "gap_after_move": {"$ref": "#/$defs/won", "description": "목표 − 현금 (0 = 부족 없음)"},
+            "restored_month": {"$ref": "#/$defs/month_or_null", "description": "현금이 다시 목표 이상이 된 달 (null = 회복 안 됨)"}
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "run_at": "20261108_165534",
+  "quick": false,
+  "rules": {
+    "plan": "02_base_proposal",
+    "train_n": 2000,
+    "depths": [
+      2,
+      3,
+      4
+    ],
+    "display_depth": 3,
+    "min_leaf": 50
+  },
+  "nearest": {
+    "pool_n": 20000,
+    "local_n": 20000,
+    "local_scale": 0.15,
+    "verify_budget": 300,
+    "top_k": 5,
+    "min_separation": 0.1,
+    "bisect_steps": 10,
+    "oat_steps": 12
+  },
+  "seed": 20261029,
+  "engine_calls": 6195,
+  "calls_by_part": {
+    "train_test": 5001,
+    "oat": 209,
+    "search": 900,
+    "bisect_simplify": 85
+  },
+  "seconds": 97.9,
+  "git_commit": "357c91c",
+  "git_dirty": true,
+  "engine_version": "2.0",
+  "sha256": {
+    "base.yaml": "1e069d44651c85c8d8bab25be28bf103f44e6c703665549a2d7165f071b1e69e",
+    "experiment.yaml": "f9c5befeb18e1b81f107052c814adf92ba8fc784c4a982d95f51631868847a77",
+    "stress_space.yaml": "b6e5a2d927baf47bb1f6ad970ca7d0da287c7a426061e04043cc4d493b7aabf1"
+  },
+  "note": "시험 입력 기반 모의 결과이며 예측이 아니다. 범위는 미확인 임시값(D-025)"
+}

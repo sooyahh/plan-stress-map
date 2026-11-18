@@ -1,0 +1,11 @@
+name: 불리한 상황 C - 조기은퇴 후 재취업
+description: 55세(2049-01)에 퇴사, 6개월 공백 후 재취업(소득 130%, 미확정)·지역건보료 월 15만. 조기은퇴는 공백 후 재취업으로 모델링 [D-012, D-017, 엑셀 시나리오비교 ⑤]
+base_scenario: 02_base_proposal
+overrides:
+  shocks:
+    income_gap:
+      start: 2049-01
+      months: 6
+      separation: true
+      reemployment_income_ratio: 1.3
+      health_insurance_monthly: 150_000

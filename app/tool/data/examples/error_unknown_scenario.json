@@ -1,0 +1,27 @@
+{
+  "description": "계약에 없는 시나리오",
+  "request": {
+    "contract_version": "1.0",
+    "scenario": "05b_quit_reemploy",
+    "inputs": {
+      "gap_start": null,
+      "gap_months": 0,
+      "reemployment_ratio": 1.0,
+      "gap_extra_spending": 0,
+      "inflation": 0.02,
+      "housing_growth": 0.02,
+      "real_income_gap": 0.0,
+      "home_price": 1.0
+    }
+  },
+  "http_status": 400,
+  "response": {
+    "contract_version": "1.0",
+    "status": "error",
+    "error": {
+      "code": "unknown_scenario",
+      "message": "시나리오는 ['02a_home_2034', '02_base_proposal', '02c_home_2034_360m'] 중 하나 (입력='05b_quit_reemploy')",
+      "field": "scenario"
+    }
+  }
+}

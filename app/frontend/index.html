@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>결과 웹 · 계획 붕괴 지도</title>
+  <link rel="stylesheet" href="./results.css">
+  <script type="module" src="./src/results.mjs"></script>
+</head>
+<body class="results-page">
+  <a class="skip" href="#plans">세 안 결과로 이동</a>
+  <header class="masthead">
+    <a class="wordmark" href="./index.html" aria-label="결과 웹 처음으로"><span class="mark" aria-hidden="true">∿</span>계획 붕괴 지도</a>
+    <nav class="masthead-nav" aria-label="도구 이동"><a class="header-link is-current" href="./index.html" aria-current="page">결과 웹</a><a class="header-link" href="./condition.html">조건 시험</a><span class="tag">정적 결과</span></nav>
+  </header>
+  <main class="results-main">
+    <header class="intro results-intro">
+      <p class="eyebrow">RESULTS NOTE <span aria-hidden="true">/</span> 가상 고객 재무설계</p>
+      <h1>같은 가정 범위에서,<br>어느 계획이 더 버텼을까.</h1>
+      <p class="intro-copy">이 화면은 정해진 시험 가정을 <strong>엔진으로 계산한 결과</strong>를 읽기 쉽게 정리합니다.<br>미래를 맞히거나 상품을 추천하지 않습니다.</p>
+    </header>
+
+    <div id="global-error" class="alert error" role="alert" hidden></div>
+    <div id="loading" class="result-loading" role="status" aria-live="polite"><span class="loading-dot" aria-hidden="true"></span>결과 데이터와 그림을 불러오는 중입니다.</div>
+
+    <div id="result-content" hidden>
+      <nav class="results-jump" aria-label="결과 목차">
+        <a href="#plans">세 안</a><a href="#stress-map">2,000가지 시험</a><a href="#maps">붕괴 지도</a><a href="#thresholds">한계점</a><a href="#compare">AI 비교</a><a href="#limits">한계·출처</a>
+      </nav>
+
+      <section id="plans" class="result-section" aria-labelledby="plans-heading">
+        <div class="section-heading"><div><p class="eyebrow">01 · 기본 가정</p><h2 id="plans-heading">고객과 세 안</h2></div><p class="section-copy">충격을 따로 넣지 않은 기본 가정에서의 엔진 결과입니다. 계획의 유지·깨짐은 고객 현금흐름에 대한 판정입니다.</p></div>
+        <div id="plan-cards" class="plan-cards"></div>
+      </section>
+
+      <section id="stress-map" class="result-section" aria-labelledby="stress-heading">
+        <div class="section-heading"><div><p class="eyebrow">02 · 같은 시험점</p><h2 id="stress-heading">같은 2,000가지 미래에서 어느 안이 버텼나</h2></div><p id="stress-note" class="section-copy"></p></div>
+        <p id="stress-range-note" class="range-note"></p>
+        <div id="stress-cards" class="stress-cards"></div>
+        <div class="subsection-heading"><h3>같은 시험점에서 안끼리 비교</h3><p>한 시험점에서 한 안만 깨졌다는 수를 함께 봅니다. 다른 안이 항상 안전하다는 뜻은 아닙니다.</p></div>
+        <div id="pair-cards" class="pair-cards"></div>
+      </section>
+
+      <section id="maps" class="result-section" aria-labelledby="maps-heading">
+        <div class="section-heading"><div><p class="eyebrow">03 · 두 조건을 함께</p><h2 id="maps-heading">붕괴 지도</h2></div><p id="maps-note" class="section-copy"></p></div>
+        <div class="reading-guide"><strong>읽는 법</strong><p>그림 한 장은 두 시험 조건을 함께 바꾼 엔진 계산의 격자입니다. 각 칸의 색과 범례는 그 조건 조합에서 현금흐름이 유지됐는지, 얼마나 여유가 남았는지를 보여 줍니다.</p></div>
+        <div id="map-figures" class="map-figures"></div>
+        <div class="subsection-heading"><h3>어떤 조건이 더 민감했나</h3><p>그림 아래 순위는 이 정적 데이터의 변수 중요도입니다. 비율은 시험 범위 안의 상대값이며 확률이 아닙니다.</p></div>
+        <p id="maps-range-note" class="range-note"></p>
+        <div id="importance" class="importance-list"></div>
+      </section>
+
+      <section id="thresholds" class="result-section" aria-labelledby="thresholds-heading">
+        <div class="section-heading"><div><p class="eyebrow">04 · 한 번에 하나씩</p><h2 id="thresholds-heading">어디까지 버티나</h2></div><p id="thresholds-note" class="section-copy"></p></div>
+        <div class="threshold-summary"><span>기본 제안의 2027년 이후 최저 현금</span><strong id="base-margin"></strong></div>
+        <div class="subsection-heading"><h3>한 가지씩 바꿨을 때의 임계값</h3><p>한 조건만 움직인 결과입니다. 여러 조건이 함께 바뀌면 결과가 달라질 수 있습니다.</p></div>
+        <div class="table-scroll"><table class="data-table" id="threshold-table"><thead><tr><th>조건</th><th>방향</th><th>기본값 → 시험 끝값</th><th>범위 안 첫 붕괴</th><th>최초 부족·원인</th></tr></thead><tbody></tbody></table></div>
+        <div class="threshold-columns">
+          <section class="threshold-panel" aria-labelledby="nearest-heading"><div class="subsection-heading compact"><h3 id="nearest-heading">가장 가까운 붕괴 조건</h3><p>여러 조건이 조금씩 함께 바뀐 후보입니다.</p></div><ol id="nearest-list" class="nearest-list"></ol></section>
+          <section class="threshold-panel" aria-labelledby="gap-profile-heading"><div class="subsection-heading compact"><h3 id="gap-profile-heading">공백 시작월별 최소 공백 기간</h3><p>각 시작월에서 최초로 깨지는 공백 기간입니다.</p></div><div id="gap-profile" class="month-grid"></div></section>
+        </div>
+        <div class="subsection-heading"><h3>점검 규칙은 실제 엔진과 얼마나 맞았나</h3><p>아래 규칙은 빠른 점검용 요약입니다. 고객 계획의 엔진상 깨짐과 AI가 미래를 맞혔다는 주장을 같은 뜻으로 쓰지 않습니다.</p></div>
+        <p id="threshold-range-note" class="range-note"></p>
+        <div id="rules-list" class="rules-list"></div>
+        <div class="table-scroll"><table class="data-table fidelity-table"><thead><tr><th>점검 방법</th><th>일치율</th><th>놓친 실패 비율</th><th>헛경보 비율</th></tr></thead><tbody id="fidelity-body"></tbody></table></div>
+      </section>
+
+      <section id="compare" class="result-section" aria-labelledby="compare-heading">
+        <div class="section-heading"><div><p class="eyebrow">05 · AI 비판적 검증</p><h2 id="compare-heading">AI가 제 역할을 했나</h2></div><p id="compare-note" class="section-copy"></p></div>
+        <div class="compare-meaning"><strong>무엇을 비교했나</strong><p>같은 엔진 호출 예산으로 AI 능동 탐색, 무작위, LHS를 반복 비교한 결과입니다. 여기서 AI가 불리하다는 표시는 고객 계획이 깨졌다는 뜻도, AI가 미래를 예측했다는 뜻도 아닙니다.</p></div>
+        <p id="compare-range-note" class="range-note"></p>
+        <figure class="wide-figure"><img id="compare-image" alt="세 방법의 엔진 호출 예산별 비교 그림" loading="lazy"><figcaption id="compare-caption"></figcaption></figure>
+        <div class="table-scroll"><table class="data-table compare-table"><thead><tr><th>지표</th><th>방법</th><th id="budget-headings" colspan="4">엔진 계산 횟수</th></tr><tr id="compare-budgets"><th colspan="2"></th></tr></thead><tbody id="compare-body"></tbody></table></div>
+        <div class="subsection-heading"><h3>AI가 다른 방법보다 불리했던 관측값</h3><p>숨기지 않고 모두 표시합니다. 반복 범위가 겹치면 차이가 우연일 수 있다는 문장을 함께 표시합니다.</p></div>
+        <div id="ai-worse" class="ai-worse-list"></div>
+      </section>
+
+      <section id="limits" class="result-section" aria-labelledby="limits-heading">
+        <div class="section-heading"><div><p class="eyebrow">06 · 해석과 재현</p><h2 id="limits-heading">한계와 출처</h2></div><p class="section-copy">입력 범위·실행 시점·원본 실행 폴더를 함께 남겨 사람이 다시 확인할 수 있게 합니다.</p></div>
+        <div id="failure-definition" class="notice-box"></div>
+        <div id="notice-box" class="notice-box"></div>
+        <div class="metadata-grid"><section><h3>생성 정보</h3><dl id="metadata" class="result-metadata"></dl></section><section><h3>원본 실행 폴더</h3><div id="run-sources" class="run-sources"></div></section></div>
+      </section>
+    </div>
+
+    <footer class="page-footer"><span>계획 붕괴 지도 / 결과 웹</span><span>가상 고객 · 개인정보 수집 없음 · 자동 추천 없음</span></footer>
+  </main>
+  <noscript><p class="alert error">이 화면은 JavaScript가 필요합니다. 로컬 Python 서버 주소로 열고 JavaScript를 허용해 주세요.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,6 @@
+name: 대안 A - 2034년 4억 매입
+description: 최종안 대안 A. 권고(02)와 같고 자가만 2034-01 매입(2026년 구매력 4억). 최종안 표상 거래 직후 안전자금 외 약 1,038만 부족 [D-041]
+base_scenario: 02_base_proposal
+overrides:
+  life_events:
+    home_purchase: {year: 2034}

@@ -1,0 +1,77 @@
+{
+  "plans": [
+    "02a_home_2034",
+    "02_base_proposal",
+    "02c_home_2034_360m"
+  ],
+  "grid": 30,
+  "pairs": [
+    "real_income_gap×housing_growth",
+    "gap_start×gap_months",
+    "home_price×inflation"
+  ],
+  "margin_from": "2027-01",
+  "cash_floor": 0,
+  "per_plan": {
+    "02a_home_2034": {
+      "real_income_gap×housing_growth": {
+        "cells": 900,
+        "fail": 435,
+        "early_fail": 0
+      },
+      "gap_start×gap_months": {
+        "cells": 390,
+        "fail": 151,
+        "early_fail": 0
+      },
+      "home_price×inflation": {
+        "cells": 900,
+        "fail": 88,
+        "early_fail": 0
+      }
+    },
+    "02_base_proposal": {
+      "real_income_gap×housing_growth": {
+        "cells": 900,
+        "fail": 350,
+        "early_fail": 0
+      },
+      "gap_start×gap_months": {
+        "cells": 390,
+        "fail": 23,
+        "early_fail": 0
+      },
+      "home_price×inflation": {
+        "cells": 900,
+        "fail": 0,
+        "early_fail": 0
+      }
+    },
+    "02c_home_2034_360m": {
+      "real_income_gap×housing_growth": {
+        "cells": 900,
+        "fail": 269,
+        "early_fail": 0
+      },
+      "gap_start×gap_months": {
+        "cells": 390,
+        "fail": 40,
+        "early_fail": 0
+      },
+      "home_price×inflation": {
+        "cells": 900,
+        "fail": 0,
+        "early_fail": 0
+      }
+    }
+  },
+  "note": "나머지 변수는 각 안의 기본값. 색 = margin_from 이후 은퇴 전 최저 현금. early_fail = margin_from 이전에 이미 바닥나 margin만으로는 판정이 안 되는 칸 수",
+  "check": {
+    "plan": "02_base_proposal",
+    "reference": "runs\\20261108_165138_ai_active",
+    "cells": 2190,
+    "reference_cells": 2190,
+    "different": 0,
+    "examples": []
+  }
+}

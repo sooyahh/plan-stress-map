@@ -1,0 +1,770 @@
+{
+ "meta": {
+  "source": "excel/afpk_excel_v2_20261026.xlsx",
+  "sha256": "5f2cdfe135f6f3122cf34e9e4bee94d9f9866cfd92cfa956ecd17a60c0d8c5a9",
+  "extractor_version": 1,
+  "values": "엑셀이 저장한 계산값(data_only). 반올림하지 않음"
+ },
+ "names": {
+  "DC_기적립": {
+   "cell": "입력!C24",
+   "value": 12000000,
+   "computed": false
+  },
+  "개인연금_기적립": {
+   "cell": "입력!C25",
+   "value": 0,
+   "computed": false
+  },
+  "개인연금_시작월": {
+   "cell": "입력!C90",
+   "value": "2026-11",
+   "computed": false
+  },
+  "거래비용률": {
+   "cell": "입력!C134",
+   "value": 0.005,
+   "computed": false
+  },
+  "결혼비용_배우자": {
+   "cell": "입력!C42",
+   "value": 10000000,
+   "computed": false
+  },
+  "결혼비용_본인": {
+   "cell": "입력!C41",
+   "value": 12000000,
+   "computed": false
+  },
+  "결혼연도": {
+   "cell": "입력!C38",
+   "value": 2028,
+   "computed": false
+  },
+  "고등_시작나이": {
+   "cell": "입력!C52",
+   "value": 16,
+   "computed": false
+  },
+  "공무원연금_배우자": {
+   "cell": "입력!C100",
+   "value": 1500000,
+   "computed": false
+  },
+  "공백_시작연도": {
+   "cell": "입력!C144",
+   "value": 83333,
+   "computed": true
+  },
+  "공백개월": {
+   "cell": "입력!C32",
+   "value": 6,
+   "computed": false
+  },
+  "공백기_건보료": {
+   "cell": "입력!C35",
+   "value": 150000,
+   "computed": false
+  },
+  "공백기_월추가지출": {
+   "cell": "입력!C34",
+   "value": 300000,
+   "computed": false
+  },
+  "공백시작idx": {
+   "cell": "입력!C141",
+   "value": 999999,
+   "computed": true
+  },
+  "공백시작월": {
+   "cell": "입력!C31",
+   "value": "2028-01",
+   "computed": false
+  },
+  "공백유형": {
+   "cell": "입력!C30",
+   "value": 0,
+   "computed": false
+  },
+  "공백종료idx": {
+   "cell": "입력!C142",
+   "value": 999999,
+   "computed": true
+  },
+  "공적연금_반영": {
+   "cell": "입력!C98",
+   "value": 1,
+   "computed": false
+  },
+  "관리비_월세": {
+   "cell": "입력!C78",
+   "value": 100000,
+   "computed": false
+  },
+  "관리비_자가": {
+   "cell": "입력!C80",
+   "value": 200000,
+   "computed": false
+  },
+  "관리비_전세": {
+   "cell": "입력!C79",
+   "value": 100000,
+   "computed": false
+  },
+  "교육_고등": {
+   "cell": "입력!C62",
+   "value": 9600000,
+   "computed": false
+  },
+  "교육_영유아": {
+   "cell": "입력!C56",
+   "value": 2400000,
+   "computed": false
+  },
+  "교육_중등": {
+   "cell": "입력!C60",
+   "value": 7200000,
+   "computed": false
+  },
+  "교육_초등": {
+   "cell": "입력!C58",
+   "value": 4800000,
+   "computed": false
+  },
+  "교육비_배율": {
+   "cell": "입력!C65",
+   "value": 1,
+   "computed": false
+  },
+  "구조검산": {
+   "cell": "입력!C6",
+   "value": 0,
+   "computed": false
+  },
+  "국민연금_개시나이": {
+   "cell": "입력!C101",
+   "value": 65,
+   "computed": false
+  },
+  "국민연금_본인": {
+   "cell": "입력!C99",
+   "value": 1000000,
+   "computed": false
+  },
+  "근로종료idx": {
+   "cell": "입력!C140",
+   "value": 24708,
+   "computed": true
+  },
+  "기준연도": {
+   "cell": "입력!C7",
+   "value": 2026,
+   "computed": false
+  },
+  "기초_순자산": {
+   "cell": "입력!C165",
+   "value": 76000000,
+   "computed": true
+  },
+  "기초_총자산": {
+   "cell": "입력!C163",
+   "value": 86000000,
+   "computed": true
+  },
+  "대학_시작나이": {
+   "cell": "입력!C53",
+   "value": 19,
+   "computed": false
+  },
+  "대학_종료나이": {
+   "cell": "입력!C54",
+   "value": 22,
+   "computed": false
+  },
+  "등록금_대학": {
+   "cell": "입력!C64",
+   "value": 8000000,
+   "computed": false
+  },
+  "모델시작월": {
+   "cell": "입력!C8",
+   "value": "2026-10",
+   "computed": false
+  },
+  "물가상승률": {
+   "cell": "입력!C12",
+   "value": 0.02,
+   "computed": false
+  },
+  "배우자_보장성보험료": {
+   "cell": "입력!C43",
+   "value": 150000,
+   "computed": false
+  },
+  "배우자_세액공제율": {
+   "cell": "입력!C169",
+   "value": 0.15,
+   "computed": false
+  },
+  "배우자_연금월납": {
+   "cell": "입력!C92",
+   "value": 200000,
+   "computed": false
+  },
+  "배우자_월실수령": {
+   "cell": "입력!C39",
+   "value": 2500000,
+   "computed": false
+  },
+  "배우자_임금상승률": {
+   "cell": "입력!C14",
+   "value": 0.015,
+   "computed": false
+  },
+  "배우자_지참현금": {
+   "cell": "입력!C40",
+   "value": 30000000,
+   "computed": false
+  },
+  "보험해지월": {
+   "cell": "예금보험!B33",
+   "value": "2026-11",
+   "computed": false
+  },
+  "복귀idx": {
+   "cell": "입력!C143",
+   "value": 999999,
+   "computed": true
+  },
+  "복귀연도": {
+   "cell": "입력!C145",
+   "value": 83333,
+   "computed": true
+  },
+  "복귀월": {
+   "cell": "입력!C146",
+   "value": 3,
+   "computed": true
+  },
+  "본인_세전연봉": {
+   "cell": "입력!C28",
+   "value": 56000000,
+   "computed": false
+  },
+  "본인_연금월납": {
+   "cell": "입력!C91",
+   "value": 200000,
+   "computed": false
+  },
+  "본인_월실수령": {
+   "cell": "입력!C27",
+   "value": 3800000,
+   "computed": false
+  },
+  "부모급여_0세": {
+   "cell": "입력!C67",
+   "value": 12000000,
+   "computed": false
+  },
+  "부모급여_1세": {
+   "cell": "입력!C68",
+   "value": 6000000,
+   "computed": false
+  },
+  "부모지원_시작": {
+   "cell": "입력!C71",
+   "value": 2034,
+   "computed": false
+  },
+  "부모지원_월": {
+   "cell": "입력!C73",
+   "value": 200000,
+   "computed": false
+  },
+  "부모지원_종료": {
+   "cell": "입력!C72",
+   "value": 2058,
+   "computed": false
+  },
+  "비과세_적용": {
+   "cell": "입력!C130",
+   "value": 1,
+   "computed": false
+  },
+  "비상자금_개월": {
+   "cell": "입력!C136",
+   "value": 6,
+   "computed": false
+  },
+  "비상자금_목표액": {
+   "cell": "입력!C137",
+   "value": 0,
+   "computed": false
+  },
+  "상환방식": {
+   "cell": "입력!C119",
+   "value": 1,
+   "computed": false
+  },
+  "생활비_1인": {
+   "cell": "입력!C75",
+   "value": 1400000,
+   "computed": false
+  },
+  "생활비_부부": {
+   "cell": "입력!C76",
+   "value": 2300000,
+   "computed": false
+  },
+  "세액공제_현금반영": {
+   "cell": "입력!C97",
+   "value": 0,
+   "computed": false
+  },
+  "세액공제율": {
+   "cell": "입력!C93",
+   "value": 0.12,
+   "computed": false
+  },
+  "세액공제한도": {
+   "cell": "입력!C94",
+   "value": 6000000,
+   "computed": false
+  },
+  "소득배율_복귀": {
+   "cell": "입력!C147",
+   "value": 1,
+   "computed": true
+  },
+  "시작현금": {
+   "cell": "입력!C20",
+   "value": 5000000,
+   "computed": false
+  },
+  "신용_금리": {
+   "cell": "입력!C116",
+   "value": 0.06,
+   "computed": false
+  },
+  "신용_기간": {
+   "cell": "입력!C117",
+   "value": 36,
+   "computed": false
+  },
+  "신용_실행월": {
+   "cell": "입력!C118",
+   "value": "2026-10",
+   "computed": false
+  },
+  "신용_원금": {
+   "cell": "입력!C115",
+   "value": 10000000,
+   "computed": false
+  },
+  "신용_월상환액": {
+   "cell": "입력!C150",
+   "value": 304219,
+   "computed": true
+  },
+  "실효판매연도": {
+   "cell": "입력!C154",
+   "value": 2029,
+   "computed": true
+  },
+  "아동수당_연": {
+   "cell": "입력!C69",
+   "value": 1200000,
+   "computed": false
+  },
+  "아동수당_종료나이": {
+   "cell": "입력!C70",
+   "value": 7,
+   "computed": false
+  },
+  "양육_고등": {
+   "cell": "입력!C61",
+   "value": 4800000,
+   "computed": false
+  },
+  "양육_대학": {
+   "cell": "입력!C63",
+   "value": 6000000,
+   "computed": false
+  },
+  "양육_영유아": {
+   "cell": "입력!C55",
+   "value": 4800000,
+   "computed": false
+  },
+  "양육_중등": {
+   "cell": "입력!C59",
+   "value": 4800000,
+   "computed": false
+  },
+  "양육_초등": {
+   "cell": "입력!C57",
+   "value": 4800000,
+   "computed": false
+  },
+  "연금수익률": {
+   "cell": "입력!C17",
+   "value": 0.03,
+   "computed": false
+  },
+  "연금수익률_적용": {
+   "cell": "입력!C159",
+   "value": 0.03,
+   "computed": true
+  },
+  "연금인출세율": {
+   "cell": "입력!C102",
+   "value": 0.044,
+   "computed": false
+  },
+  "예금_기준일": {
+   "cell": "예금보험!B14",
+   "value": "2026-12-31",
+   "computed": false
+  },
+  "월세": {
+   "cell": "입력!C77",
+   "value": 500000,
+   "computed": false
+  },
+  "월세_2026기납부": {
+   "cell": "입력!C82",
+   "value": 4500000,
+   "computed": false
+  },
+  "월세공제율": {
+   "cell": "입력!C95",
+   "value": 0.15,
+   "computed": false
+  },
+  "월세공제한도": {
+   "cell": "입력!C96",
+   "value": 10000000,
+   "computed": false
+  },
+  "월세보증금": {
+   "cell": "입력!C22",
+   "value": 20000000,
+   "computed": false
+  },
+  "유지보험료": {
+   "cell": "예금보험!B30",
+   "value": 150000,
+   "computed": true
+  },
+  "육아휴직_월감소": {
+   "cell": "입력!C48",
+   "value": 1000000,
+   "computed": false
+  },
+  "육아휴직개월": {
+   "cell": "입력!C47",
+   "value": 12,
+   "computed": false
+  },
+  "은퇴_월생활비": {
+   "cell": "입력!C81",
+   "value": 3000000,
+   "computed": false
+  },
+  "은퇴나이": {
+   "cell": "입력!C10",
+   "value": 65,
+   "computed": false
+  },
+  "은퇴연도": {
+   "cell": "입력!C139",
+   "value": 2059,
+   "computed": true
+  },
+  "일부상환액": {
+   "cell": "입력!C121",
+   "value": 5000000,
+   "computed": false
+  },
+  "임금상승률": {
+   "cell": "입력!C13",
+   "value": 0.02,
+   "computed": false
+  },
+  "자가연도": {
+   "cell": "입력!C108",
+   "value": 2034,
+   "computed": false
+  },
+  "자녀1_출생": {
+   "cell": "입력!C44",
+   "value": 2030,
+   "computed": false
+  },
+  "자녀2_출생": {
+   "cell": "입력!C45",
+   "value": 0,
+   "computed": false
+  },
+  "재취업_소득비율": {
+   "cell": "입력!C33",
+   "value": 1.3,
+   "computed": false
+  },
+  "전세대출": {
+   "cell": "입력!C106",
+   "value": 150000000,
+   "computed": false
+  },
+  "전세대출금리": {
+   "cell": "입력!C107",
+   "value": 0.045,
+   "computed": false
+  },
+  "전세보증금": {
+   "cell": "입력!C105",
+   "value": 240000000,
+   "computed": false
+  },
+  "전세연도": {
+   "cell": "입력!C104",
+   "value": 2029,
+   "computed": false
+  },
+  "정부지원_반영": {
+   "cell": "입력!C66",
+   "value": 0,
+   "computed": false
+  },
+  "조기은퇴_재취업": {
+   "cell": "입력!C170",
+   "value": 1,
+   "computed": false
+  },
+  "조회연도": {
+   "cell": "연도조회!B4",
+   "value": 2029,
+   "computed": false
+  },
+  "종료나이": {
+   "cell": "입력!C11",
+   "value": 95,
+   "computed": false
+  },
+  "주담대_LTV": {
+   "cell": "입력!C111",
+   "value": 0.6,
+   "computed": false
+  },
+  "주담대금리": {
+   "cell": "입력!C112",
+   "value": 0.045,
+   "computed": false
+  },
+  "주담대금액": {
+   "cell": "입력!C149",
+   "value": 281198251.4405437,
+   "computed": true
+  },
+  "주담대기간": {
+   "cell": "입력!C113",
+   "value": 30,
+   "computed": false
+  },
+  "주택가격_현재가치": {
+   "cell": "입력!C109",
+   "value": 400000000,
+   "computed": false
+  },
+  "주택매입가": {
+   "cell": "입력!C148",
+   "value": 468663752.4009062,
+   "computed": true
+  },
+  "주택상승률": {
+   "cell": "입력!C18",
+   "value": 0.02,
+   "computed": false
+  },
+  "주택상승률_적용": {
+   "cell": "입력!C160",
+   "value": 0.02,
+   "computed": true
+  },
+  "중도상환수수료율": {
+   "cell": "입력!C122",
+   "value": 0,
+   "computed": false
+  },
+  "중등_시작나이": {
+   "cell": "입력!C51",
+   "value": 13,
+   "computed": false
+  },
+  "차량가치": {
+   "cell": "입력!C23",
+   "value": 20000000,
+   "computed": false
+  },
+  "차량교체_마지막나이": {
+   "cell": "입력!C88",
+   "value": 75,
+   "computed": false
+  },
+  "차량교체_주기": {
+   "cell": "입력!C85",
+   "value": 10,
+   "computed": false
+  },
+  "차량교체_첫해": {
+   "cell": "입력!C84",
+   "value": 2036,
+   "computed": false
+  },
+  "차량교체비": {
+   "cell": "입력!C86",
+   "value": 20000000,
+   "computed": false
+  },
+  "차량처분액": {
+   "cell": "입력!C87",
+   "value": 0,
+   "computed": false
+  },
+  "초등_시작나이": {
+   "cell": "입력!C50",
+   "value": 7,
+   "computed": false
+  },
+  "추가상환월": {
+   "cell": "입력!C120",
+   "value": "2026-12",
+   "computed": false
+  },
+  "출산비용": {
+   "cell": "입력!C46",
+   "value": 5000000,
+   "computed": false
+  },
+  "취득부대비율": {
+   "cell": "입력!C110",
+   "value": 0.015,
+   "computed": false
+  },
+  "퇴직금_현금화액": {
+   "cell": "입력!C36",
+   "value": 0,
+   "computed": false
+  },
+  "투자수익률": {
+   "cell": "입력!C16",
+   "value": 0.04,
+   "computed": false
+  },
+  "투자수익률_적용": {
+   "cell": "입력!C158",
+   "value": 0.04,
+   "computed": true
+  },
+  "투자자산_시작": {
+   "cell": "입력!C21",
+   "value": 5000000,
+   "computed": false
+  },
+  "판매가": {
+   "cell": "입력!C133",
+   "value": 30000,
+   "computed": false
+  },
+  "판매대금": {
+   "cell": "입력!C156",
+   "value": 0,
+   "computed": true
+  },
+  "판매연도": {
+   "cell": "입력!C132",
+   "value": 2029,
+   "computed": false
+  },
+  "해약환급금": {
+   "cell": "예금보험!B32",
+   "value": 4000000,
+   "computed": true
+  },
+  "해지보험료": {
+   "cell": "예금보험!B31",
+   "value": 350000,
+   "computed": true
+  },
+  "행사idx": {
+   "cell": "입력!C151",
+   "value": 24349,
+   "computed": true
+  },
+  "행사가": {
+   "cell": "입력!C125",
+   "value": 10000,
+   "computed": false
+  },
+  "행사가능": {
+   "cell": "입력!C152",
+   "value": 0,
+   "computed": true
+  },
+  "행사가능_시작": {
+   "cell": "입력!C127",
+   "value": "2027-01",
+   "computed": false
+  },
+  "행사가능_종료": {
+   "cell": "입력!C128",
+   "value": "2029-12",
+   "computed": false
+  },
+  "행사비용": {
+   "cell": "입력!C155",
+   "value": 0,
+   "computed": true
+  },
+  "행사시_인정가": {
+   "cell": "입력!C129",
+   "value": 20000,
+   "computed": false
+  },
+  "행사연도": {
+   "cell": "입력!C153",
+   "value": 2029,
+   "computed": true
+  },
+  "행사월": {
+   "cell": "입력!C126",
+   "value": "2029-01",
+   "computed": false
+  },
+  "행사이익_세율": {
+   "cell": "입력!C131",
+   "value": 0.264,
+   "computed": false
+  },
+  "행사주수": {
+   "cell": "입력!C124",
+   "value": 0,
+   "computed": false
+  },
+  "현금수익률": {
+   "cell": "입력!C15",
+   "value": 0.02,
+   "computed": false
+  },
+  "현금수익률_적용": {
+   "cell": "입력!C157",
+   "value": 0.02,
+   "computed": true
+  },
+  "현재나이": {
+   "cell": "입력!C9",
+   "value": 32,
+   "computed": false
+  }
+ }
+}

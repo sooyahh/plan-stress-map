@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>엔진 대조 · 계획 붕괴 지도</title>
+<style>
+body { font-family:'Malgun Gothic',sans-serif; margin:24px; color:#15171a; background:#fff }
+table { border-collapse:collapse; font-size:14px } td,th { border-bottom:1px solid #e6e6e3; padding:6px 10px; text-align:left }
+.ok { color:#1d6b4f; font-weight:700 } .ng { color:#c2381f; font-weight:700 }
+</style>
+</head>
+<body>
+<h1>브라우저 엔진 ↔ 서버 엔진 대조</h1>
+<p>서버가 미리 계산한 계약 예시(<code>data/examples/</code>)와 대조표(<code>data/check_cases.json</code>: 세 안 기본값 + 무작위 조건 12개)를 브라우저 안의 Python 엔진으로 다시 계산해, 계산 시각 등 실행 기록을 뺀 응답 전체(월별 현금 포함)가 같은지 봅니다.</p>
+<p id="status">엔진을 불러오는 중…</p>
+<table><thead><tr><th>예시</th><th>결과</th><th>계산 시간</th><th>다른 곳</th></tr></thead><tbody id="rows"></tbody></table>
+<script type="module">
+import { bootEngine, calculate } from './src/engine.mjs?v=20261112k';
+const NAMES = ['ok_02_default', 'ok_02_gap_shortfall', 'error_gap_start_missing', 'error_invalid_month',
+  'error_out_of_range', 'error_unknown_key', 'error_unknown_scenario'];
+// 실행할 때마다 달라지는 기록(계산 시각·소요 시간·커밋)은 비교에서 뺀다.
+const strip = body => { const copy = structuredClone(body); if (copy.meta) for (const k of ['computed_at', 'elapsed_ms', 'git_commit', 'git_dirty']) delete copy.meta[k]; return copy; };
+function diff(a, b, path = '') {
+  if (typeof a !== typeof b || Array.isArray(a) !== Array.isArray(b)) return [path];
+  if (a && typeof a === 'object') {
+    const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
+    return [...keys].flatMap(k => diff(a[k], b[k], `${path}.${k}`));
+  }
+  return a === b ? [] : [path];
+}
+const results = [];
+const boot = await bootEngine();
+document.getElementById('status').textContent = `엔진 준비 ${Math.round(boot.result.bootMs)}ms`;
+const cases = [
+  ...await Promise.all(NAMES.map(async name => ({ name, ...await fetch(`./data/examples/${name}.json`).then(r => r.json()) }))),
+  ...await fetch('./data/check_cases.json').then(r => r.json()),
+];
+for (const example of cases) {
+  const name = example.name;
+  const got = await calculate(example.request);
+  const differences = [...(got.http_status === example.http_status ? [] : ['http_status']), ...diff(strip(example.response), strip(got.body))];
+  results.push({ name, same: differences.length === 0, ms: Math.round(got.ms), differences });
+  document.getElementById('rows').insertAdjacentHTML('beforeend',
+    `<tr><td>${name}</td><td class="${differences.length ? 'ng' : 'ok'}">${differences.length ? '다름' : '같음'}</td><td>${Math.round(got.ms)}ms</td><td>${differences.slice(0, 5).join(', ')}</td></tr>`);
+}
+window.CHECK = { bootMs: boot.result.bootMs, results };
+document.getElementById('status').textContent += ` · ${results.filter(r => r.same).length}/${results.length} 같음`;
+</script>
+</body>
+</html>

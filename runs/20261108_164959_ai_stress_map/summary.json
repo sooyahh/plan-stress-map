@@ -1,0 +1,80 @@
+{
+  "excluded_runs_with_checks": 0,
+  "plans": {
+    "02a_home_2034": {
+      "n": 2000,
+      "fail": 1170,
+      "fail_share": 0.585,
+      "by_type": {
+        "jeonse": 107,
+        "home": 908,
+        "other": 155
+      },
+      "by_cause": {
+        "home": 808,
+        "gap": 178,
+        "jeonse": 80,
+        "drift": 64,
+        "car": 22,
+        "tuition": 18
+      }
+    },
+    "02_base_proposal": {
+      "n": 2000,
+      "fail": 968,
+      "fail_share": 0.484,
+      "by_type": {
+        "jeonse": 107,
+        "home": 653,
+        "other": 208
+      },
+      "by_cause": {
+        "home": 596,
+        "gap": 116,
+        "drift": 100,
+        "jeonse": 80,
+        "car": 44,
+        "tuition": 32
+      }
+    },
+    "02c_home_2034_360m": {
+      "n": 2000,
+      "fail": 889,
+      "fail_share": 0.4445,
+      "by_type": {
+        "jeonse": 107,
+        "home": 584,
+        "other": 198
+      },
+      "by_cause": {
+        "home": 512,
+        "gap": 145,
+        "drift": 92,
+        "jeonse": 80,
+        "tuition": 35,
+        "car": 25
+      }
+    }
+  },
+  "pairs": {
+    "02a_home_2034 vs 02_base_proposal": {
+      "only_first_fails": 202,
+      "only_second_fails": 0,
+      "both_fail": 968,
+      "both_hold": 830
+    },
+    "02a_home_2034 vs 02c_home_2034_360m": {
+      "only_first_fails": 281,
+      "only_second_fails": 0,
+      "both_fail": 889,
+      "both_hold": 830
+    },
+    "02_base_proposal vs 02c_home_2034_360m": {
+      "only_first_fails": 94,
+      "only_second_fails": 15,
+      "both_fail": 874,
+      "both_hold": 1017
+    }
+  },
+  "note": "실패 비율은 stress_space.yaml 범위(사람이 정한 시험 범위) 안의 비율이며 확률이 아니다"
+}

@@ -1,0 +1,13 @@
+name: 기본 제안 (최종안 권고 B)
+description: 11-07 최종안 권고안. 저축보험 2028-01 해지(세후 환급 10,861,217원) / 신용대출 2027-06 500만 일부상환(D-042, 최종안 문서는 정상 상환) / 개인연금 월 20만 / 정기보험 월 5만(2030~2059) / 자가 2035-01 매입(2026년 구매력 4억) / 노후 기본생활비 월 290만 [D-041]. 이전(D-037)은 2026-11 해지·12월 500만 일부상환·2034 매입·노후 300만
+overrides:
+  plan:
+    cancel_savings_policy: true
+    cancel_month: 2028-01
+    loan_prepayment: {amount: 5_000_000, month: 2027-06}   # 팀 결정(2026-11-08): 예금 B 만기 때 500만 일부상환, 남은 기간 유지·월 납부 재산정 [D-042]. 최종안 문서의 정상 상환은 02n
+    personal_pension_monthly: 200_000
+  insurance:
+    term_life: {monthly: 50_000}
+  life_events:
+    home_purchase: {year: 2035}
+    retirement: {couple_monthly_spending_present_value: 2_900_000}

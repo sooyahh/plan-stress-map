@@ -1,0 +1,51 @@
+# 계획 붕괴 지도 — 실험 설정 (DECISIONS D-025). 재무 가정은 base.yaml, 흔들 범위는 stress_space.yaml
+seed: 20261029
+plans: [02a_home_2034, 02_base_proposal, 02c_home_2034_360m]   # 11-07 최종안 대안 A·B(권고)·C [D-041]. 이전(D-A5)은 01 현상 유지·02·03c 연금 30만
+
+failure:                 # D-A4: 은퇴 전 월말 현금이 cash_floor 미만이면 실패
+  cash_floor: 0
+
+baseline_random:         # 1단계 기준선: 모든 안에 같은 표본을 넣는다 (안끼리 짝 비교)
+  n: 2000
+
+active:                  # 2단계: 능동 탐색 vs 무작위 (같은 엔진 호출 예산)
+  plan: 02_base_proposal
+  margin_from: "2027-01"   # 학습 대상 = 이 달부터 은퇴 전까지 최저 현금 (D-026). 충격 범위 시작과 같게
+  pool_n: 5000           # 후보 조건 (seed + 1)
+  test_n: 3000           # 평가 표본, 학습에 안 씀 (seed + 2)
+  n_init: 50             # 처음 무작위로 계산할 수
+  batch: 25              # 한 번에 고르는 수
+  checkpoints: [100, 200, 400, 800]   # 엔진 호출 예산. (값 − n_init)이 batch의 배수여야 함
+  straddle_k: 1.96
+  repeats: 3             # 시드를 바꿔 반복
+  near_won: 10_000_000   # 경계 근처 = 엔진 최저 현금이 ±1,000만 안
+  slices:                # 붕괴 지도: 나머지 변수는 기본값에 두고 두 변수만 바꾼 엔진 격자
+    grid: 30
+    pairs:
+      - [real_income_gap, housing_growth]
+      - [gap_start, gap_months]
+      - [home_price, inflation]
+
+rules:                   # 3단계 ③ 점검 규칙: 엔진 결과로 얕은 결정나무 학습 (평가 표본은 active와 같은 seed + 2)
+  plan: 02_base_proposal
+  train_n: 2000          # 학습 표본 (seed + 3)
+  depths: [2, 3, 4]
+  display_depth: 3       # 보고서에 쓰는 깊이
+  min_leaf: 50
+
+nearest:                 # 3단계 ② 가장 가까운 붕괴 조건 (D-027)
+  pool_n: 20000          # 전체 범위 무작위 후보 (seed + 4)
+  local_n: 20000         # 기본 가정 주변 후보 (seed + 5)
+  local_scale: 0.15      # 주변 후보 표준편차 = 범위 폭 × 0.15
+  verify_budget: 300     # 방법마다 엔진으로 확인할 후보 수
+  top_k: 5
+  min_separation: 0.1    # 보고할 조건끼리 최소 거리 (비슷한 조건 반복 방지)
+  bisect_steps: 10       # 기본 가정 쪽으로 당기는 이분법 횟수
+  oat_steps: 12          # 한 변수씩 임계값 이분법 횟수
+
+compare:                 # 4단계 같은 예산 비교 (D-032). 후보·평가 표본·n_init·batch·straddle_k·near_won은 active 절을 그대로 쓴다
+  plan: 02_base_proposal
+  budgets: [100, 200, 400, 800]   # 엔진 호출 예산 (active.checkpoints와 같은 규칙)
+  repeats: 3             # 반복 시드 = seed + 100 + 반복 (2단계와 같음)
+  lhs_seed: 300          # LHS 시드 = seed + lhs_seed + 1000 × 반복 + 예산 (예산마다 따로 뽑음)
+  # 한 변수씩 바꾸기 기준선의 이분법 횟수는 nearest.oat_steps

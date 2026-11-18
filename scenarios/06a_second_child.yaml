@@ -1,0 +1,6 @@
+name: 가족 변화 A - 자녀 1명 (둘째 없음)
+description: 최종안 권고(02)에서 2033년 둘째 출산이 없는 경우. 2026-11-08 최종안 기준으로 base가 자녀 2명이 되어 비교 방향을 바꿈 (이전 06a = 1명 기준에 둘째 추가) [D-041]
+base_scenario: 02_base_proposal
+overrides:
+  life_events:
+    child: {count: 1, birth_years: [2030]}

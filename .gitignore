@@ -1,0 +1,24 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+~$*
+.DS_Store
+*.lnk
+
+# 팀원 작업물은 공개 저장소에 넣지 않는다
+excel/
+*.xlsx
+*.docx
+*.hwp
+*.hwpx
+
+# 새 실행 결과는 기본적으로 올리지 않는다 (웹 도구가 읽는 실행만 강제로 추가)
+runs/*
+!runs/.gitkeep
+!runs/20261108_164959_ai_stress_map/
+!runs/20261108_165138_ai_active/
+!runs/20261108_165534_ai_rules/
+!runs/20261108_165716_ai_compare/
+!runs/20261112_111940_ai_plan_maps/
+!runs/20261108_233908_02_base_proposal/

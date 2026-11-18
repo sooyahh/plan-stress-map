@@ -1,0 +1,60 @@
+# 계획 붕괴 지도 — 흔들 변수와 범위 (DECISIONS D-025, 결정표 D-A2·D-A3)
+# 재무 가정이 아니라 "시험 범위"다. base.yaml은 바꾸지 않고, 표본마다 cfg 사본에만 덮어쓴다.
+# 실패 "비율"은 이 범위 안의 비율이지 확률이 아니다 (범위를 사람이 정했으므로).
+# plus: 다른 변수 값을 더해 넣음 / follow: 이 변수와 함께 움직일 다른 경로 (D-029)
+# kind: month = 'YYYY-MM' 균등 / int = 정수 균등(양 끝 포함) / won = 원 단위 정수 균등 / float = 실수 균등
+version: 0.1
+
+variables:
+  gap_start:
+    path: shocks.income_gap.start
+    kind: month
+    low: "2027-01"
+    high: "2035-01"
+    source: 미확인 — 팀 가정(AI 제안). 결혼 전~자가 매입 달까지 (최종안 권고 매입 2035-01로 끝을 한 달 늘림, D-041)
+  gap_months:
+    path: shocks.income_gap.months
+    kind: int
+    low: 0
+    high: 12
+    source: 미확인 — 팀 가정(AI 제안). 0 = 공백 없음
+  reemployment_ratio:
+    path: shocks.income_gap.reemployment_income_ratio
+    kind: float
+    low: 0.8
+    high: 1.3
+    source: 미확인 — 팀 가정(AI 제안). 1.3은 05b(대기업 이직 가정)와 같은 상한
+  gap_extra_spending:
+    path: shocks.income_gap.extra_spending_monthly
+    kind: won
+    low: 0
+    high: 450_000
+    source: 미확인 — 팀 가정(AI 제안). 상한 45만 = 05b의 이직 준비 30만 + 지역건보료 15만
+  inflation:
+    path: economy.inflation
+    kind: float
+    low: 0.01
+    high: 0.04
+    source: 미확인 — 팀 가정(AI 제안). 출처 확인 전
+    follow:                # 물가와 함께 움직이는 명목 율: 값 = 물가 + (cfg 기본값 − cfg 물가) (D-029)
+      - economy.education_inflation      # 기본 2% = 물가
+      - economy.spouse_income_growth     # 기본 1.5% = 물가 − 0.5%p
+  housing_growth:
+    path: economy.housing_growth
+    kind: float
+    low: 0.0
+    high: 0.05
+    source: 미확인 — 팀 가정(AI 제안). 출처 확인 전
+  real_income_gap:
+    path: economy.client_income_growth
+    plus: inflation        # 엔진에 넣는 고객 소득 증가율 = 이 값 + 물가 (D-029). 기본 0 = 소득 2% − 물가 2%
+    kind: float
+    low: -0.02
+    high: 0.01
+    source: 미확인 — 팀 가정(AI 제안, D-029). 아래쪽은 엔진 임계값 약 −1.2%p를 포함하도록
+  home_price:
+    path: life_events.home_purchase.price_ratio
+    kind: float
+    low: 0.8
+    high: 1.2
+    source: 미확인 — 팀 가정(AI 제안). 실제 집값 ÷ 각 안의 매입 예산, ±20% (권고 4억이면 3.2~4.8억, 이전 범위와 같음). 2026-11-08 금액(원) → 비율로 바꿈 — 금액이면 대안 C(3.6억)의 예산이 표본 값으로 덮여 A와 같아짐 (D-041)

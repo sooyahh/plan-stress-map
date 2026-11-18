@@ -1,0 +1,10 @@
+name: 불리한 상황 B - 퇴사 후 재취업
+description: 05a와 같은 6개월 공백(2028-01~)을 퇴사로 보고 재취업 소득 130%(대기업 이직 가정, 미확정)·이직 준비 추가지출 월 30만·지역건보료 월 15만 적용. 스톡 미구매. 엑셀 시나리오비교 ④ [D-012, D-013, D-017, D-024]
+base_scenario: 05a_leave_unpaid
+overrides:
+  shocks:
+    income_gap:
+      separation: true
+      reemployment_income_ratio: 1.3
+      extra_spending_monthly: 300_000
+      health_insurance_monthly: 150_000

@@ -1,0 +1,7 @@
+name: 주식보상 비교
+description: 구매 수량 × 판매가격 그리드 (기본 제안 위에서)
+base_scenario: 02_base_proposal
+grid:
+  stock_option.exercise_shares: [0, 1000, 2000]
+  stock_option.sale_price: [10_000, 30_000, 50_000]
+overrides: {}

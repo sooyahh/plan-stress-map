@@ -1,0 +1,6 @@
+name: 가족 변화 B - 교육비 30% 증가
+description: 자녀 교육비(education, tuition) 30% 증가
+base_scenario: 02_base_proposal
+overrides:
+  shocks:
+    education_cost_multiplier: 1.3

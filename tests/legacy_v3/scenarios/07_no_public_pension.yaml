@@ -1,0 +1,6 @@
+name: 민감도 - 공적연금 제외
+description: 기본 제안에서 공적연금(미확인 추정치)을 빼고 계산. 엑셀 시나리오비교 ⑫ [D-017, D-024]
+base_scenario: 02_base_proposal
+overrides:
+  pension:
+    public: {include: false}

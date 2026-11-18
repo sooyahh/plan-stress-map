@@ -1,0 +1,28 @@
+{
+  "description": "허용 목록 밖 입력(엔진 경로)",
+  "request": {
+    "contract_version": "1.0",
+    "scenario": "02_base_proposal",
+    "inputs": {
+      "gap_start": null,
+      "gap_months": 0,
+      "reemployment_ratio": 1.0,
+      "gap_extra_spending": 0,
+      "inflation": 0.02,
+      "housing_growth": 0.02,
+      "real_income_gap": 0.0,
+      "home_price": 1.0,
+      "economy.client_income_growth": 0.05
+    }
+  },
+  "http_status": 400,
+  "response": {
+    "contract_version": "1.0",
+    "status": "error",
+    "error": {
+      "code": "unknown_key",
+      "message": "허용되지 않은 입력: ['economy.client_income_growth']",
+      "field": "economy.client_income_growth"
+    }
+  }
+}

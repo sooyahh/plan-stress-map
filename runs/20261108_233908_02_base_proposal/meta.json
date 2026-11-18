@@ -1,0 +1,17 @@
+{
+  "scenario": "02_base_proposal",
+  "title": "기본 제안 (최종안 권고 B)",
+  "run_at": "20261108_233908",
+  "git_commit": "357c91c",
+  "git_dirty": true,
+  "engine_version": "2.0",
+  "assumptions_version": "v3-final",
+  "cases": [
+    {
+      "case": null,
+      "grid_label": {},
+      "checks": 0
+    }
+  ],
+  "note": "결과는 시험 입력 기반 모의 결과이며 예측이 아니다. 공적연금은 미확인 추정치"
+}

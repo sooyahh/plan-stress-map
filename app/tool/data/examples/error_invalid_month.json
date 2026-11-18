@@ -1,0 +1,27 @@
+{
+  "description": "공백 시작월 형식 오류",
+  "request": {
+    "contract_version": "1.0",
+    "scenario": "02_base_proposal",
+    "inputs": {
+      "gap_start": "2028-13",
+      "gap_months": 9,
+      "reemployment_ratio": 0.9,
+      "gap_extra_spending": 300000,
+      "inflation": 0.02,
+      "housing_growth": 0.02,
+      "real_income_gap": 0.0,
+      "home_price": 1.0
+    }
+  },
+  "http_status": 400,
+  "response": {
+    "contract_version": "1.0",
+    "status": "error",
+    "error": {
+      "code": "invalid_month",
+      "message": "gap_start: 'YYYY-MM' 형식이어야 함 (입력='2028-13')",
+      "field": "gap_start"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+name: 불리한 상황 A - 휴직·무급 공백
+description: 고객 2028-01부터 6개월 휴직·무급 공백(퇴사 아님). 스톡 미구매. 엑셀 시나리오비교 ③과 같은 구성 [D-012, D-024]
+base_scenario: 02_base_proposal
+overrides:
+  shocks:
+    income_gap: {start: 2028-01, months: 6}   # separation false(base 기본) = 휴직·무급

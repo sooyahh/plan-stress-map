@@ -1,0 +1,103 @@
+{
+  "plan": "02_base_proposal",
+  "base_margin": 17798240.787959427,
+  "test_n": 3000,
+  "test_fail_share": 0.49033333333333334,
+  "fidelity": [
+    {
+      "method": "결정나무 깊이 2",
+      "depth": 2,
+      "leaves": 4,
+      "accuracy": 0.6996666666666667,
+      "missed_fail_rate": 0.5499660095173351,
+      "false_alarm_rate": 0.060170045781556575
+    },
+    {
+      "method": "결정나무 깊이 3",
+      "depth": 3,
+      "leaves": 8,
+      "accuracy": 0.758,
+      "missed_fail_rate": 0.32426920462270564,
+      "false_alarm_rate": 0.16285153695225638
+    },
+    {
+      "method": "결정나무 깊이 4",
+      "depth": 4,
+      "leaves": 16,
+      "accuracy": 0.7853333333333333,
+      "missed_fail_rate": 0.2406526172671652,
+      "false_alarm_rate": 0.18966644865925442
+    },
+    {
+      "method": "한 변수씩 민감도",
+      "depth": null,
+      "leaves": null,
+      "accuracy": 0.7243333333333334,
+      "missed_fail_rate": 0.36573759347382734,
+      "false_alarm_rate": 0.18901242642249835
+    }
+  ],
+  "search_compare": [
+    {
+      "method": "대리모형 안내(예측 실패 중 가까운 순)",
+      "engine_calls": 300,
+      "fail_found": 134,
+      "best_distance": 0.26219599575145647
+    },
+    {
+      "method": "거리순(대리모형 없음)",
+      "engine_calls": 300,
+      "fail_found": 0,
+      "best_distance": null
+    },
+    {
+      "method": "무작위",
+      "engine_calls": 300,
+      "fail_found": 84,
+      "best_distance": 0.3464463692896861
+    }
+  ],
+  "nearest": [
+    {
+      "distance": 0.22575535942828356,
+      "changes": "재취업 소득 비율 100.0%→90.0%, 공백 기간 0개월→1개월, 집값(예산 대비) 100.0%→101.7%, 주택가격 상승 2.0%→2.2%, 물가 2.0%→1.9%, 공백 시작 2027-01",
+      "fail_cause": "home",
+      "recent_event": null,
+      "first_fail_month": "2035-01",
+      "margin": -2419426.745172605
+    },
+    {
+      "distance": 0.23899065872209965,
+      "changes": "실질 소득 차이 +0.0%p→-0.5%p, 재취업 소득 비율 100.0%→93.0%, 공백 기간 0개월→1개월, 집값(예산 대비) 100.0%→102.2%, 주택가격 상승 2.0%→2.3%, 공백 시작 2028-10",
+      "fail_cause": "drift",
+      "recent_event": null,
+      "first_fail_month": "2058-11",
+      "margin": -2183079.355561303
+    },
+    {
+      "distance": 0.24661601663258062,
+      "changes": "재취업 소득 비율 100.0%→92.6%, 실질 소득 차이 +0.0%p→-0.4%p, 물가 2.0%→1.7%, 공백 기간 0개월→1개월, 주택가격 상승 2.0%→2.3%, 공백 시작 2027-10",
+      "fail_cause": "drift",
+      "recent_event": null,
+      "first_fail_month": "2058-12",
+      "margin": -398106.8636752451
+    },
+    {
+      "distance": 0.262172341283176,
+      "changes": "재취업 소득 비율 100.0%→90.5%, 실질 소득 차이 +0.0%p→-0.4%p, 집값(예산 대비) 100.0%→103.9%, 공백 기간 0개월→1개월, 주택가격 상승 2.0%→2.1%, 공백 시작 2030-07",
+      "fail_cause": "drift",
+      "recent_event": null,
+      "first_fail_month": "2058-05",
+      "margin": -12719966.77324652
+    },
+    {
+      "distance": 0.2737517318420035,
+      "changes": "재취업 소득 비율 100.0%→91.4%, 주택가격 상승 2.0%→2.8%, 실질 소득 차이 +0.0%p→-0.3%p, 공백 기간 0개월→1개월, 물가 2.0%→1.9%, 공백 시작 2029-11",
+      "fail_cause": "drift",
+      "recent_event": null,
+      "first_fail_month": "2058-06",
+      "margin": -10820054.203595933
+    }
+  ],
+  "note": "모든 조건·숫자는 엔진 결과. 범위는 미확인 임시값(D-025), 확률이 아님"
+}

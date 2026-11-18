@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "results.schema.json",
+  "title": "결과 웹 데이터 v1.0 (app/static-data/results.json)",
+  "description": "python -m app.engine_api.build_static 이 app/manifest.yaml의 실행 폴더에서 만든다. 율은 소수(0.02 = 2%), 금액은 원 단위 정수. 묶음마다 source = 원본 파일 경로. 실패 비율은 시험 범위 안의 비율이지 확률이 아니다.",
+  "type": "object",
+  "required": ["results_version", "notice", "failure_definition", "range_note", "variables", "plans", "stress_map", "maps", "thresholds", "compare", "meta"],
+  "additionalProperties": false,
+  "$defs": {
+    "month": {"type": "string", "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"},
+    "month_or_null": {"anyOf": [{"$ref": "#/$defs/month"}, {"type": "null"}]},
+    "range": {
+      "type": "object", "required": ["mean", "min", "max", "n"], "additionalProperties": false,
+      "properties": {"mean": {"type": ["number", "null"]}, "min": {"type": ["number", "null"]}, "max": {"type": ["number", "null"]}, "n": {"type": "integer"}}
+    },
+    "emergency": {"oneOf": [{"type": "null"}, {"type": "object", "required": ["month", "emergency_target", "cash", "gap_after_move", "restored_month"]}]}
+  },
+  "properties": {
+    "results_version": {"const": "1.0"},
+    "notice": {"type": "string", "description": "결과 화면에 고정 표시"},
+    "failure_definition": {"type": "string"},
+    "range_note": {"type": "string", "description": "범위가 미확인 임시값이고 비율이 확률이 아니라는 안내. 비율을 보여 주는 곳 가까이에 표시"},
+    "variables": {
+      "type": "array", "minItems": 8, "maxItems": 8,
+      "items": {
+        "type": "object", "required": ["code", "label", "short_label", "low", "high", "source_text", "source_status"], "additionalProperties": false,
+        "properties": {"code": {"type": "string"}, "label": {"type": "string"}, "short_label": {"type": "string"},
+                       "low": {"type": ["number", "string"]}, "high": {"type": ["number", "string"]},
+                       "source_text": {"type": "string"}, "source_status": {"const": "unverified"}}
+      }
+    },
+    "plans": {
+      "type": "array", "description": "세 안의 기본 가정(충격 없음) 엔진 결과. 화면용 설명 포함",
+      "items": {
+        "type": "object", "required": ["code", "name", "description", "base", "source"], "additionalProperties": false,
+        "properties": {
+          "code": {"type": "string"}, "name": {"type": "string"}, "description": {"type": "string"}, "source": {"type": "string"},
+          "base": {
+            "type": "object", "required": ["failed", "min_cash", "min_cash_month", "margin", "margin_month", "emergency_after_move", "pension_depleted_age", "final_net_worth"], "additionalProperties": false,
+            "properties": {
+              "failed": {"type": "boolean"}, "min_cash": {"type": "integer"}, "min_cash_month": {"$ref": "#/$defs/month"},
+              "margin": {"type": "integer", "description": "2027-01 이후 은퇴 전 최저 현금"}, "margin_month": {"$ref": "#/$defs/month"},
+              "emergency_after_move": {"type": "object", "required": ["jeonse", "home"], "properties": {"jeonse": {"$ref": "#/$defs/emergency"}, "home": {"$ref": "#/$defs/emergency"}}},
+              "pension_depleted_age": {"type": ["integer", "null"]}, "final_net_worth": {"type": "integer"}
+            }
+          }
+        }
+      }
+    },
+    "stress_map": {
+      "type": "object", "description": "같은 2,000조합을 세 안에 넣은 결과(1단계)", "required": ["plans", "pairs", "note", "source"], "additionalProperties": false,
+      "properties": {
+        "plans": {"type": "array", "items": {
+          "type": "object", "required": ["code", "n", "fail", "fail_share", "by_cause", "by_type"], "additionalProperties": false,
+          "properties": {
+            "code": {"type": "string"}, "n": {"type": "integer"}, "fail": {"type": "integer"}, "fail_share": {"type": "number"},
+            "by_cause": {"type": "array", "description": "처음 깨진 달의 원인, 많은 순", "items": {"type": "object", "required": ["cause", "label", "count"], "additionalProperties": false,
+              "properties": {"cause": {"type": "string"}, "label": {"type": "string"}, "count": {"type": "integer"}}}},
+            "by_type": {"type": "array", "items": {"type": "object", "required": ["type", "label", "count"], "additionalProperties": false,
+              "properties": {"type": {"type": "string"}, "label": {"type": "string"}, "count": {"type": "integer"}}}}
+          }}},
+        "pairs": {"type": "array", "description": "같은 조합에서 안끼리 비교", "items": {"type": "object", "required": ["a", "b", "only_a_fails", "only_b_fails", "both_fail", "both_hold"], "additionalProperties": false,
+          "properties": {"a": {"type": "string"}, "b": {"type": "string"}, "only_a_fails": {"type": "integer"}, "only_b_fails": {"type": "integer"}, "both_fail": {"type": "integer"}, "both_hold": {"type": "integer"}}}},
+        "note": {"type": "string"}, "source": {"type": "string"}
+      }
+    },
+    "maps": {
+      "type": "object", "description": "붕괴 지도(2단계). margin·fail은 [y][x] 순서의 엔진 결과 격자",
+      "required": ["plan", "maps", "by_plan", "importance", "note", "source"], "additionalProperties": false,
+      "properties": {
+        "plan": {"type": "string"},
+        "by_plan": {
+          "type": "object", "description": "세 안 각각의 지도(maps와 같은 축·칸, 나머지 조건은 그 안의 기본값). 키 = 안 코드 [D-059]",
+          "additionalProperties": {"type": "array", "items": {
+            "type": "object", "required": ["pair", "x", "y", "margin", "fail", "source"], "additionalProperties": false,
+            "properties": {
+              "pair": {"type": "string"},
+              "x": {"type": "object", "required": ["code", "label", "values"]}, "y": {"type": "object", "required": ["code", "label", "values"]},
+              "margin": {"type": "array", "items": {"type": "array", "items": {"type": "integer"}}},
+              "fail": {"type": "array", "items": {"type": "array", "items": {"type": "boolean"}}},
+              "source": {"type": "string"}
+            }}}
+        },
+        "maps": {"type": "array", "items": {
+          "type": "object", "required": ["pair", "x", "y", "margin", "fail", "surrogate_agreement", "image", "source"], "additionalProperties": false,
+          "properties": {
+            "pair": {"type": "string"},
+            "x": {"type": "object", "required": ["code", "label", "values"]}, "y": {"type": "object", "required": ["code", "label", "values"]},
+            "margin": {"type": "array", "items": {"type": "array", "items": {"type": "integer"}}},
+            "fail": {"type": "array", "items": {"type": "array", "items": {"type": "boolean"}}},
+            "surrogate_agreement": {"type": "number"}, "image": {"type": "string"}, "source": {"type": "string"}
+          }}},
+        "importance": {"type": "array", "items": {"type": "object", "required": ["code", "label", "value"]}},
+        "note": {"type": "string"}, "source": {"type": "string"}
+      }
+    },
+    "thresholds": {
+      "type": "object", "description": "어디까지 버티나·점검 규칙(3단계)",
+      "required": ["plan", "base_margin", "one_at_a_time", "gap_profile", "nearest", "search_compare", "rules", "fidelity", "test_n", "test_fail_share", "note", "source"], "additionalProperties": false,
+      "properties": {
+        "plan": {"type": "string"}, "base_margin": {"type": "integer"},
+        "one_at_a_time": {"type": "array", "items": {"type": "object", "required": ["code", "label", "direction", "base", "end", "fails_within_range", "threshold", "first_fail_month", "cause", "cause_label"]}},
+        "gap_profile": {"type": "array", "items": {"type": "object", "required": ["gap_start", "min_fail_months"]}},
+        "nearest": {"type": "array", "items": {"type": "object", "required": ["distance", "changes", "first_fail_month", "cause", "cause_label", "recent_event", "margin"]}},
+        "search_compare": {"type": "array"},
+        "rules": {"type": "object", "required": ["depth", "items"]},
+        "fidelity": {"type": "array"}, "test_n": {"type": "integer"}, "test_fail_share": {"type": "number"},
+        "note": {"type": "string"}, "source": {"type": "string"}
+      }
+    },
+    "compare": {
+      "type": "object", "description": "같은 엔진 호출 예산 비교(4단계). values[method][budget][metric] = 반복의 평균·최저·최고. ai_worse = AI 능동 탐색이 평균에서 다른 방법보다 못한 칸(숨기지 말 것)",
+      "required": ["plan", "budgets", "repeats", "test_n", "test_fail_share", "test_near_n", "methods", "metrics", "values", "one_at_a_time", "engine_calls", "ai_worse", "image", "note", "source"], "additionalProperties": false,
+      "properties": {
+        "plan": {"type": "string"}, "budgets": {"type": "array", "items": {"type": "integer"}}, "repeats": {"type": "integer"},
+        "test_n": {"type": "integer"}, "test_fail_share": {"type": "number"}, "test_near_n": {"type": "integer"},
+        "methods": {"type": "array", "items": {"type": "object", "required": ["code", "label"]}},
+        "metrics": {"type": "array", "items": {"type": "object", "required": ["code", "label", "better", "unit"],
+          "properties": {"better": {"enum": ["high", "low"]}, "unit": {"enum": ["ratio", "won", "count"]}}}},
+        "values": {"type": "object", "additionalProperties": {"type": "object", "additionalProperties": {"type": "object", "additionalProperties": {"$ref": "#/$defs/range"}}}},
+        "one_at_a_time": {"type": "object"}, "engine_calls": {"type": "object"},
+        "ai_worse": {"type": "array", "items": {"type": "object", "required": ["budget", "metric", "metric_label", "versus", "versus_label", "active_mean", "other_mean", "ranges_overlap"],
+          "properties": {"ranges_overlap": {"type": "boolean", "description": "true면 반복 범위가 겹쳐 차이가 우연일 수 있음"}}}},
+        "image": {"type": "string"}, "note": {"type": "string"}, "source": {"type": "string"}
+      }
+    },
+    "meta": {
+      "type": "object", "required": ["generated_at", "engine_version", "stress_space_version", "git_commit", "git_dirty", "manifest", "input_sha256", "runs"], "additionalProperties": false,
+      "properties": {
+        "generated_at": {"type": "string"}, "engine_version": {"type": "string"}, "stress_space_version": {"type": "string"},
+        "git_commit": {"type": ["string", "null"]}, "git_dirty": {"type": ["boolean", "null"]}, "manifest": {"type": "string"},
+        "input_sha256": {"type": "object"},
+        "runs": {"type": "object", "description": "역할별 실행 폴더·실행 시각·커밋·입력 해시", "required": ["stress_map", "active", "rules", "compare"]}
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+name: 최종안 문서 그대로 (신용대출 정상 상환)
+description: 02와 같고 신용대출만 추가상환 없이 정상 상환. 11-07 최종안 문서 숫자의 대조 기준(tests/test_final_plan.py) [D-041·D-042]
+base_scenario: 02_base_proposal
+overrides:
+  plan:
+    loan_prepayment: {amount: 0, month: null}

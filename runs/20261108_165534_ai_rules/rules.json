@@ -1,0 +1,592 @@
+{
+  "2": [
+    {
+      "bounds": {
+        "reemployment_ratio": [
+          null,
+          1.0726611614227295
+        ],
+        "real_income_gap": [
+          null,
+          -0.006598287960514426
+        ]
+      },
+      "predict_fail": true,
+      "n": 503,
+      "fail_share": 0.8986083499005965,
+      "text": "재취업 소득 비율 ≤ 107.3% 그리고 실질 소득 차이 ≤ -0.7%p"
+    },
+    {
+      "bounds": {
+        "reemployment_ratio": [
+          1.0726611614227295,
+          null
+        ],
+        "housing_growth": [
+          0.031553903594613075,
+          null
+        ]
+      },
+      "predict_fail": false,
+      "n": 329,
+      "fail_share": 0.46808510638297873,
+      "text": "재취업 소득 비율 > 107.3% 그리고 주택가격 상승 > 3.2%"
+    },
+    {
+      "bounds": {
+        "reemployment_ratio": [
+          null,
+          1.0726611614227295
+        ],
+        "real_income_gap": [
+          -0.006598287960514426,
+          null
+        ]
+      },
+      "predict_fail": false,
+      "n": 610,
+      "fail_share": 0.44754098360655736,
+      "text": "재취업 소득 비율 ≤ 107.3% 그리고 실질 소득 차이 > -0.7%p"
+    },
+    {
+      "bounds": {
+        "reemployment_ratio": [
+          1.0726611614227295,
+          null
+        ],
+        "housing_growth": [
+          null,
+          0.031553903594613075
+        ]
+      },
+      "predict_fail": false,
+      "n": 558,
+      "fail_share": 0.1774193548387097,
+      "text": "재취업 소득 비율 > 107.3% 그리고 주택가격 상승 ≤ 3.2%"
+    }
+  ],
+  "3": [
+    {
+      "bounds": {
+        "reemployment_ratio": [
+          null,
+          0.9404329061508179
+        ],
+        "real_income_gap": [
+          null,
+          -0.006598287960514426
+        ]
+      },
+      "predict_fail": true,
+      "n": 259,
+      "fail_share": 0.9884169884169884,
+      "text": "재취업 소득 비율 ≤ 94.0% 그리고 실질 소득 차이 ≤ -0.7%p"
+    },
+    {
+      "bounds": {
+        "reemployment_ratio": [
+          0.9404329061508179,
+          1.0726611614227295
+        ],
+        "real_income_gap": [
+          null,
+          -0.006598287960514426
+        ]
+      },
+      "predict_fail": true,
+      "n": 244,
+      "fail_share": 0.8032786885245902,
+      "text": "94.0% < 재취업 소득 비율 ≤ 107.3% 그리고 실질 소득 차이 ≤ -0.7%p"
+    },
+    {
+      "bounds": {
+        "reemployment_ratio": [
+          null,
+          1.0726611614227295
+        ],
+        "real_income_gap": [
+          -0.006598287960514426,
+          null
+        ],
+        "home_price": [
+          1.067910075187683,
+          null
+        ]
+      },
+      "predict_fail": true,
+      "n": 210,
+      "fail_share": 0.719047619047619,
+      "text": "재취업 소득 비율 ≤ 107.3% 그리고 실질 소득 차이 > -0.7%p 그리고 집값(예산 대비) > 106.8%"
+    },
+    {
+      "bounds": {
+        "reemployment_ratio": [
+          1.0726611614227295,
+          null
+        ],
+        "housing_growth": [
+          0.031553903594613075,
+          null
+        ],
+        "home_price": [
+          1.0261160135269165,
+          null
+        ]
+      },
+      "predict_fail": true,
+      "n": 143,
+      "fail_share": 0.6993006993006993,
+      "text": "재취업 소득 비율 > 107.3% 그리고 주택가격 상승 > 3.2% 그리고 집값(예산 대비) > 102.6%"
+    },
+    {
+      "bounds": {
+        "reemployment_ratio": [
+          1.0726611614227295,
+          null
+        ],
+        "housing_growth": [
+          null,
+          0.031553903594613075
+        ],
+        "gap_months": [
+          8.5,
+          null
+        ]
+      },
+      "predict_fail": false,
+      "n": 167,
+      "fail_share": 0.3712574850299401,
+      "text": "재취업 소득 비율 > 107.3% 그리고 주택가격 상승 ≤ 3.2% 그리고 공백 기간 9개월 이상"
+    },
+    {
+      "bounds": {
+        "reemployment_ratio": [
+          null,
+          1.0726611614227295
+        ],
+        "real_income_gap": [
+          -0.006598287960514426,
+          null
+        ],
+        "home_price": [
+          null,
+          1.067910075187683
+        ]
+      },
+      "predict_fail": false,
+      "n": 400,
+      "fail_share": 0.305,
+      "text": "재취업 소득 비율 ≤ 107.3% 그리고 실질 소득 차이 > -0.7%p 그리고 집값(예산 대비) ≤ 106.8%"
+    },
+    {
+      "bounds": {
+        "reemployment_ratio": [
+          1.0726611614227295,
+          null
+        ],
+        "housing_growth": [
+          0.031553903594613075,
+          null
+        ],
+        "home_price": [
+          null,
+          1.0261160135269165
+        ]
+      },
+      "predict_fail": false,
+      "n": 186,
+      "fail_share": 0.2903225806451613,
+      "text": "재취업 소득 비율 > 107.3% 그리고 주택가격 상승 > 3.2% 그리고 집값(예산 대비) ≤ 102.6%"
+    },
+    {
+      "bounds": {
+        "reemployment_ratio": [
+          1.0726611614227295,
+          null
+        ],
+        "housing_growth": [
+          null,
+          0.031553903594613075
+        ],
+        "gap_months": [
+          null,
+          8.5
+        ]
+      },
+      "predict_fail": false,
+      "n": 391,
+      "fail_share": 0.09462915601023018,
+      "text": "재취업 소득 비율 > 107.3% 그리고 주택가격 상승 ≤ 3.2% 그리고 공백 기간 8개월 이하"
+    }
+  ],
+  "4": [
+    {
+      "bounds": {
+        "reemployment_ratio": [
+          null,
+          0.9404329061508179
+        ],
+        "real_income_gap": [
+          null,
+          -0.006598287960514426
+        ],
+        "gap_months": [
+          3.5,
+          null
+        ]
+      },
+      "predict_fail": true,
+      "n": 184,
+      "fail_share": 1.0,
+      "text": "재취업 소득 비율 ≤ 94.0% 그리고 실질 소득 차이 ≤ -0.7%p 그리고 공백 기간 4개월 이상"
+    },
+    {
+      "bounds": {
+        "reemployment_ratio": [
+          null,
+          0.9404329061508179
+        ],
+        "real_income_gap": [
+          null,
+          -0.006598287960514426
+        ],
+        "gap_months": [
+          null,
+          3.5
+        ]
+      },
+      "predict_fail": true,
+      "n": 75,
+      "fail_share": 0.96,
+      "text": "재취업 소득 비율 ≤ 94.0% 그리고 실질 소득 차이 ≤ -0.7%p 그리고 공백 기간 3개월 이하"
+    },
+    {
+      "bounds": {
+        "reemployment_ratio": [
+          0.9404329061508179,
+          1.0726611614227295
+        ],
+        "real_income_gap": [
+          null,
+          -0.006598287960514426
+        ],
+        "home_price": [
+          0.9089096188545227,
+          null
+        ]
+      },
+      "predict_fail": true,
+      "n": 184,
+      "fail_share": 0.9021739130434783,
+      "text": "94.0% < 재취업 소득 비율 ≤ 107.3% 그리고 실질 소득 차이 ≤ -0.7%p 그리고 집값(예산 대비) > 90.9%"
+    },
+    {
+      "bounds": {
+        "reemployment_ratio": [
+          1.0726611614227295,
+          null
+        ],
+        "housing_growth": [
+          0.031553903594613075,
+          null
+        ],
+        "home_price": [
+          1.0261160135269165,
+          null
+        ],
+        "gap_start": [
+          24373.5,
+          null
+        ]
+      },
+      "predict_fail": true,
+      "n": 92,
+      "fail_share": 0.8478260869565217,
+      "text": "재취업 소득 비율 > 107.3% 그리고 주택가격 상승 > 3.2% 그리고 집값(예산 대비) > 102.6% 그리고 공백 시작 > 2031-01"
+    },
+    {
+      "bounds": {
+        "reemployment_ratio": [
+          null,
+          1.0726611614227295
+        ],
+        "real_income_gap": [
+          -0.006598287960514426,
+          null
+        ],
+        "home_price": [
+          1.067910075187683,
+          null
+        ],
+        "housing_growth": [
+          0.017104159109294415,
+          null
+        ]
+      },
+      "predict_fail": true,
+      "n": 142,
+      "fail_share": 0.8450704225352113,
+      "text": "재취업 소득 비율 ≤ 107.3% 그리고 실질 소득 차이 > -0.7%p 그리고 집값(예산 대비) > 106.8% 그리고 주택가격 상승 > 1.7%"
+    },
+    {
+      "bounds": {
+        "reemployment_ratio": [
+          1.0726611614227295,
+          null
+        ],
+        "housing_growth": [
+          null,
+          0.031553903594613075
+        ],
+        "gap_months": [
+          8.5,
+          null
+        ],
+        "gap_start": [
+          null,
+          24348.5
+        ]
+      },
+      "predict_fail": true,
+      "n": 50,
+      "fail_share": 0.76,
+      "text": "재취업 소득 비율 > 107.3% 그리고 주택가격 상승 ≤ 3.2% 그리고 공백 기간 9개월 이상 그리고 공백 시작 ≤ 2028-12"
+    },
+    {
+      "bounds": {
+        "reemployment_ratio": [
+          1.0726611614227295,
+          null
+        ],
+        "housing_growth": [
+          0.031553903594613075,
+          null
+        ],
+        "home_price": [
+          null,
+          1.0261160135269165
+        ],
+        "real_income_gap": [
+          null,
+          -0.007105366792529821
+        ]
+      },
+      "predict_fail": true,
+      "n": 67,
+      "fail_share": 0.5671641791044776,
+      "text": "재취업 소득 비율 > 107.3% 그리고 주택가격 상승 > 3.2% 그리고 집값(예산 대비) ≤ 102.6% 그리고 실질 소득 차이 ≤ -0.7%p"
+    },
+    {
+      "bounds": {
+        "reemployment_ratio": [
+          null,
+          1.0726611614227295
+        ],
+        "real_income_gap": [
+          -0.006598287960514426,
+          null
+        ],
+        "home_price": [
+          null,
+          1.067910075187683
+        ],
+        "housing_growth": [
+          0.029940929263830185,
+          null
+        ]
+      },
+      "predict_fail": true,
+      "n": 165,
+      "fail_share": 0.5393939393939394,
+      "text": "재취업 소득 비율 ≤ 107.3% 그리고 실질 소득 차이 > -0.7%p 그리고 집값(예산 대비) ≤ 106.8% 그리고 주택가격 상승 > 3.0%"
+    },
+    {
+      "bounds": {
+        "reemployment_ratio": [
+          0.9404329061508179,
+          1.0726611614227295
+        ],
+        "real_income_gap": [
+          null,
+          -0.006598287960514426
+        ],
+        "home_price": [
+          null,
+          0.9089096188545227
+        ]
+      },
+      "predict_fail": true,
+      "n": 60,
+      "fail_share": 0.5,
+      "text": "94.0% < 재취업 소득 비율 ≤ 107.3% 그리고 실질 소득 차이 ≤ -0.7%p 그리고 집값(예산 대비) ≤ 90.9%"
+    },
+    {
+      "bounds": {
+        "reemployment_ratio": [
+          null,
+          1.0726611614227295
+        ],
+        "real_income_gap": [
+          -0.006598287960514426,
+          null
+        ],
+        "home_price": [
+          1.067910075187683,
+          null
+        ],
+        "housing_growth": [
+          null,
+          0.017104159109294415
+        ]
+      },
+      "predict_fail": false,
+      "n": 68,
+      "fail_share": 0.45588235294117646,
+      "text": "재취업 소득 비율 ≤ 107.3% 그리고 실질 소득 차이 > -0.7%p 그리고 집값(예산 대비) > 106.8% 그리고 주택가격 상승 ≤ 1.7%"
+    },
+    {
+      "bounds": {
+        "reemployment_ratio": [
+          1.0726611614227295,
+          null
+        ],
+        "housing_growth": [
+          0.031553903594613075,
+          null
+        ],
+        "home_price": [
+          1.0261160135269165,
+          null
+        ],
+        "gap_start": [
+          null,
+          24373.5
+        ]
+      },
+      "predict_fail": false,
+      "n": 51,
+      "fail_share": 0.43137254901960786,
+      "text": "재취업 소득 비율 > 107.3% 그리고 주택가격 상승 > 3.2% 그리고 집값(예산 대비) > 102.6% 그리고 공백 시작 ≤ 2031-01"
+    },
+    {
+      "bounds": {
+        "reemployment_ratio": [
+          1.0726611614227295,
+          null
+        ],
+        "housing_growth": [
+          null,
+          0.031553903594613075
+        ],
+        "gap_months": [
+          null,
+          8.5
+        ],
+        "real_income_gap": [
+          null,
+          -0.01617727056145668
+        ]
+      },
+      "predict_fail": false,
+      "n": 58,
+      "fail_share": 0.3793103448275862,
+      "text": "재취업 소득 비율 > 107.3% 그리고 주택가격 상승 ≤ 3.2% 그리고 공백 기간 8개월 이하 그리고 실질 소득 차이 ≤ -1.6%p"
+    },
+    {
+      "bounds": {
+        "reemployment_ratio": [
+          1.0726611614227295,
+          null
+        ],
+        "housing_growth": [
+          null,
+          0.031553903594613075
+        ],
+        "gap_months": [
+          8.5,
+          null
+        ],
+        "gap_start": [
+          24348.5,
+          null
+        ]
+      },
+      "predict_fail": false,
+      "n": 117,
+      "fail_share": 0.20512820512820512,
+      "text": "재취업 소득 비율 > 107.3% 그리고 주택가격 상승 ≤ 3.2% 그리고 공백 기간 9개월 이상 그리고 공백 시작 > 2028-12"
+    },
+    {
+      "bounds": {
+        "reemployment_ratio": [
+          null,
+          1.0726611614227295
+        ],
+        "real_income_gap": [
+          -0.006598287960514426,
+          null
+        ],
+        "home_price": [
+          null,
+          1.067910075187683
+        ],
+        "housing_growth": [
+          null,
+          0.029940929263830185
+        ]
+      },
+      "predict_fail": false,
+      "n": 235,
+      "fail_share": 0.14042553191489363,
+      "text": "재취업 소득 비율 ≤ 107.3% 그리고 실질 소득 차이 > -0.7%p 그리고 집값(예산 대비) ≤ 106.8% 그리고 주택가격 상승 ≤ 3.0%"
+    },
+    {
+      "bounds": {
+        "reemployment_ratio": [
+          1.0726611614227295,
+          null
+        ],
+        "housing_growth": [
+          0.031553903594613075,
+          null
+        ],
+        "home_price": [
+          null,
+          1.0261160135269165
+        ],
+        "real_income_gap": [
+          -0.007105366792529821,
+          null
+        ]
+      },
+      "predict_fail": false,
+      "n": 119,
+      "fail_share": 0.13445378151260504,
+      "text": "재취업 소득 비율 > 107.3% 그리고 주택가격 상승 > 3.2% 그리고 집값(예산 대비) ≤ 102.6% 그리고 실질 소득 차이 > -0.7%p"
+    },
+    {
+      "bounds": {
+        "reemployment_ratio": [
+          1.0726611614227295,
+          null
+        ],
+        "housing_growth": [
+          null,
+          0.031553903594613075
+        ],
+        "gap_months": [
+          null,
+          8.5
+        ],
+        "real_income_gap": [
+          -0.01617727056145668,
+          null
+        ]
+      },
+      "predict_fail": false,
+      "n": 333,
+      "fail_share": 0.04504504504504504,
+      "text": "재취업 소득 비율 > 107.3% 그리고 주택가격 상승 ≤ 3.2% 그리고 공백 기간 8개월 이하 그리고 실질 소득 차이 > -1.6%p"
+    }
+  ]
+}

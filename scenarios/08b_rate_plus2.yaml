@@ -1,0 +1,7 @@
+name: 금리 상승 시험 +2%p (권고안 B)
+description: 권고안 B(02)에서 전세대출·주담대 금리만 연 4.5% → 6.5%로 올림. 금리는 예측이 아니라 시험 입력(AI 제안 범위, 미확정). 팀원 지적(금리 상승 시험 없음)에 따른 2026-11-16 추가
+base_scenario: 02_base_proposal
+overrides:
+  life_events:
+    jeonse: {loan_rate: 0.065}
+    home_purchase: {mortgage_rate: 0.065}

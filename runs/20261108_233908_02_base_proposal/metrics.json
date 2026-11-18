@@ -1,0 +1,147 @@
+{
+  "metrics": {
+    "A": {
+      "credit_loan_payoff_month": "2029-10",
+      "credit_loan_total_interest": 581262.0,
+      "cash_end_base_year": 16891562.0,
+      "emergency_target_base_year": 16525314.0,
+      "emergency_surplus_base_year": 366248.0,
+      "min_cash_end": 16891562.0,
+      "min_cash_end_year": 2026,
+      "min_cash_month": 5845781.0,
+      "min_cash_month_label": "2026-11",
+      "cash_negative_first_age": null,
+      "jeonse_shortfall": -28798948.974935666,
+      "home_shortfall": -51005672.083669394,
+      "debt_base_year_end": 9490291.0,
+      "debt_jeonse_year_end": 165000000.0,
+      "debt_home_year_end": 282195123.91558963,
+      "pension_stop_months": 0,
+      "pension_contributions_maintained": true,
+      "retirement_ready_funds": 993568228.4895086,
+      "retirement_shortfall": -307554249.68166304,
+      "retirement_ready_funds_pretax_ref": 1020193704.0874767,
+      "retirement_shortfall_pretax_ref": -302605860.1462157,
+      "jeonse_move_safety_surplus": 7220413.374935653,
+      "home_move_safety_surplus": 11869623.354387157,
+      "stock_option": {
+        "status": "not_purchased"
+      },
+      "tax_credit_ref_total": 20808360.0
+    },
+    "B": {
+      "retire_year": 2059,
+      "retire_age": 65,
+      "pension_before_retirement": 605124445.4083692,
+      "cash_before_retirement": 415069258.6791076,
+      "first_year_retirement_living": 66893652.857221745,
+      "first_year_public_pension": 43826876.0099039,
+      "first_year_pension_withdrawal_net": 0.0,
+      "retirement_need": 686013978.8078456,
+      "retirement_need_pretax_ref": 717587843.941261,
+      "pension_depleted_age": null,
+      "financial_assets_depleted_age": null,
+      "retirement_unfunded_total": 321341684.465292,
+      "final_cash": 142059729.7310751,
+      "final_net_worth": 2199543302.032833,
+      "verdict": "cash_and_pension_last",
+      "public_pension_unverified": true
+    },
+    "C": {
+      "credit_loan": {
+        "year": 2027,
+        "need": 5304219.0,
+        "linked_funds": 10200000.0,
+        "own_funds_needed": 0.0,
+        "available": 22622955.22922333,
+        "shortfall": -22622955.22922333
+      },
+      "emergency": {
+        "year": 2026,
+        "need": 16525314.0,
+        "linked_funds": 0.0,
+        "own_funds_needed": 16525314.0,
+        "available": 16891562.0,
+        "shortfall": -366248.0
+      },
+      "marriage": {
+        "year": 2028,
+        "need": 22000000.0,
+        "linked_funds": 30000000.0,
+        "own_funds_needed": 0.0,
+        "available": 34278438.36827788,
+        "shortfall": -34278438.36827788
+      },
+      "jeonse": {
+        "year": 2029,
+        "need": 242000000.0,
+        "linked_funds": 185000000.0,
+        "own_funds_needed": 57000000.0,
+        "available": 85798948.97493567,
+        "shortfall": -28798948.974935666
+      },
+      "home": {
+        "year": 2035,
+        "need": 485207582.8606582,
+        "linked_funds": 361822216.4693546,
+        "own_funds_needed": 123385366.3913036,
+        "available": 174391038.474973,
+        "shortfall": -51005672.083669394
+      },
+      "retirement": {
+        "year": 2059,
+        "need": 686013978.8078456,
+        "linked_funds": 0.0,
+        "own_funds_needed": 686013978.8078456,
+        "available": 993568228.4895086,
+        "shortfall": -307554249.68166304
+      },
+      "tuition_child1": {
+        "year": 2049,
+        "need": 51994884.979883045,
+        "linked_funds": 0.0,
+        "own_funds_needed": 51994884.979883045,
+        "available": 297812259.2737954,
+        "shortfall": -245817374.29391238
+      },
+      "stock_exercise": null
+    },
+    "D": {
+      "jeonse": {
+        "month": "2029-01",
+        "emergency_target": 21578535.599999998,
+        "cash": 31624140.945160583,
+        "emergency_gap_after_move": 0.0,
+        "emergency_restored_month": "2029-01"
+      },
+      "home": {
+        "month": "2035-01",
+        "emergency_target": 39136048.946285576,
+        "cash": 52455156.64212707,
+        "emergency_gap_after_move": 0.0,
+        "emergency_restored_month": "2035-01"
+      },
+      "stock_breach": null
+    }
+  },
+  "checks": [],
+  "stock": {
+    "exercised": false,
+    "lapsed": false,
+    "exercise_year": null,
+    "sale_year": null
+  },
+  "assumptions_used": {
+    "D1": "연 단위 이벤트 = 1월",
+    "D4": "결혼 후 비상자금 목표 = 기준연도 식을 매월 그 달 지출로",
+    "D6": "결혼 후 고객 개인연금 = max(plan, personal_pension_each)",
+    "D10": "저축성 유지안 적립률 = 환급금 ÷ 납입액 = 1.0, 은퇴 전까지 납입",
+    "D15": "육아휴직 = 출생 연도 1월부터",
+    "D17": "등록금 3월·9월 반씩",
+    "D20": "기준월 흐름 0 (기초 잔액 = 기준월 말, D-037)",
+    "D22": "신용대출 원 단위 반올림",
+    "D23": "예금 약정 전체 이자",
+    "D24": "연금 한 풀",
+    "D25": "세액공제 참고값에 기준월 이전 월세 미포함"
+  }
+}

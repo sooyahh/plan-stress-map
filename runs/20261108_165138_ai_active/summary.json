@@ -1,0 +1,91 @@
+{
+  "plan": "02_base_proposal",
+  "test_fail_share": 0.49033333333333334,
+  "test_near_n": 404,
+  "curve_mean": {
+    "active": {
+      "100": {
+        "accuracy": 0.8281111111111111,
+        "near_accuracy": 0.561056105610561,
+        "missed_fail_rate": 0.12463176977113073,
+        "false_alarm_rate": 0.21735339001526052,
+        "mae_won": 74464039.58679439,
+        "fail_found": 41.333333333333336
+      },
+      "200": {
+        "accuracy": 0.8651111111111112,
+        "near_accuracy": 0.5783828382838284,
+        "missed_fail_rate": 0.1259913890777249,
+        "false_alarm_rate": 0.1434488772618269,
+        "mae_won": 73126472.79431593,
+        "fail_found": 85.66666666666667
+      },
+      "400": {
+        "accuracy": 0.9022222222222221,
+        "near_accuracy": 0.6262376237623762,
+        "missed_fail_rate": 0.08701563562202584,
+        "false_alarm_rate": 0.10813167647700021,
+        "mae_won": 71469445.85682233,
+        "fail_found": 177.0
+      },
+      "800": {
+        "accuracy": 0.9394444444444444,
+        "near_accuracy": 0.7277227722772276,
+        "missed_fail_rate": 0.05302515295717199,
+        "false_alarm_rate": 0.06780030521037715,
+        "mae_won": 69253042.69534354,
+        "fail_found": 351.3333333333333
+      }
+    },
+    "random": {
+      "100": {
+        "accuracy": 0.8296666666666667,
+        "near_accuracy": 0.5610561056105611,
+        "missed_fail_rate": 0.11602084749603443,
+        "false_alarm_rate": 0.22258556790930895,
+        "mae_won": 65756364.76260144,
+        "fail_found": 47.333333333333336
+      },
+      "200": {
+        "accuracy": 0.8460000000000001,
+        "near_accuracy": 0.5734323432343235,
+        "missed_fail_rate": 0.1293904373442103,
+        "false_alarm_rate": 0.1776760409853935,
+        "mae_won": 54523630.464188516,
+        "fail_found": 94.66666666666667
+      },
+      "400": {
+        "accuracy": 0.8733333333333334,
+        "near_accuracy": 0.6105610561056105,
+        "missed_fail_rate": 0.1146612281894403,
+        "false_alarm_rate": 0.1382166993677785,
+        "mae_won": 47653579.07737983,
+        "fail_found": 184.33333333333334
+      },
+      "800": {
+        "accuracy": 0.8936666666666667,
+        "near_accuracy": 0.6674917491749176,
+        "missed_fail_rate": 0.07885791978246091,
+        "false_alarm_rate": 0.13276651406147807,
+        "mae_won": 39694739.540462516,
+        "fail_found": 380.3333333333333
+      }
+    }
+  },
+  "permutation_importance_active_final": {
+    "real_income_gap": 0.17300000000000004,
+    "reemployment_ratio": 0.16333333333333344,
+    "housing_growth": 0.1313333333333334,
+    "home_price": 0.1133333333333334,
+    "gap_months": 0.09033333333333338,
+    "gap_start": 0.06000000000000005,
+    "inflation": 0.026666666666666727,
+    "gap_extra_spending": 0.0010000000000000009
+  },
+  "slice_agreement_engine_vs_surrogate": {
+    "real_income_gap×housing_growth": 0.9566666666666667,
+    "gap_start×gap_months": 0.9435897435897436,
+    "home_price×inflation": 1.0
+  },
+  "note": "평가 표본은 학습에 쓰지 않은 엔진 결과. 실패 비율은 stress_space.yaml 범위 안의 비율이며 확률이 아니다"
+}

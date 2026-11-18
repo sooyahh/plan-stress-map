@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>계획 붕괴 지도</title>
+  <meta name="description" content="가상 고객 재무설계 계획이 어떤 조건에서 깨지는지 브라우저 안의 현금흐름 엔진으로 직접 시험하는 도구">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="./lib/condition.css">
+  <link rel="stylesheet" href="./tool.css?v=20261112o">
+  <script type="module" src="./src/app.mjs?v=20261112p"></script>
+  <script src="./src/guide-motion.js?v=20261112i" defer></script>
+</head>
+<body>
+  <a class="skip" href="#result-heading">계산 결과로 이동</a>
+  <header class="intro">
+    <h1>계획 붕괴 지도</h1>
+    <video id="intro-video" width="1920" height="1080" muted playsinline controls preload="metadata" aria-label="결혼과 주거 등 생애 계획을 위험 지도로 표현한 무음 영상">
+      <source src="./media/life-risk-map.mp4" type="video/mp4">
+    </video>
+  </header>
+  <section class="about" id="about" aria-labelledby="about-heading">
+    <h2 id="about-heading" class="about-title" tabindex="-1">이 웹은 무엇인가요?</h2>
+    <p class="about-lead">가상 고객(32세 직장인)의 재무설계안이 <strong>조건이 나빠져도 버티는지</strong> 직접 시험해 보는 도구입니다.</p>
+    <ul class="about-points">
+      <li>물가·월급·집값·일을 쉬는 기간 같은 조건을 바꾸면, 은퇴 전까지 통장 잔고가 0원 아래로 내려가지 않는지 매달 다시 계산합니다.</li>
+      <li>계산은 이 브라우저 안에서 바로 돌아가며, 보고서 본문과 같은 계산기를 씁니다.</li>
+      <li>아래 색 지도와 「바닥나는 가까운 조합 5개」는 AI가 위험한 조합을 먼저 골라 찾고, 계산기로 모두 다시 계산해 확인한 결과입니다.</li>
+    </ul>
+    <figure class="guide-motion" id="guide-motion" aria-labelledby="gm-title">
+      <figcaption id="gm-title" class="gm-head">15초 사용법</figcaption>
+      <div class="gm-stage">
+        <section class="gm-scene" aria-hidden="true">
+          <div class="gm-copy"><p class="gm-step">1 / 계획 흐름</p><p class="gm-title">삶의 계획을 하나의 흐름으로</p><p class="gm-text">결혼, 전세, 출산, 내 집 마련을 따라 매달 통장 잔고가 어떻게 바뀌는지 계산합니다.</p></div>
+          <svg class="gm-figure" viewBox="0 0 460 250" role="img" aria-label="생애 사건에 따라 오르내리는 잔고 선 예시"><path class="gm-grid" d="M0 60H460M0 120H460M0 180H460"/><path class="gm-line" pathLength="1" d="M0 180C35 170 45 100 90 90L105 145C150 130 160 70 200 60L215 115C260 100 280 60 310 50L325 90Q390 55 455 20"/><g class="gm-dot"><circle cx="105" cy="145" r="5"/><circle cx="215" cy="115" r="5"/><circle cx="325" cy="90" r="5"/></g><g class="gm-label"><text x="105" y="232" text-anchor="middle">결혼</text><text x="215" y="232" text-anchor="middle">전세</text><text x="325" y="232" text-anchor="middle">내 집</text></g></svg>
+        </section>
+        <section class="gm-scene" aria-hidden="true">
+          <div class="gm-copy"><p class="gm-step">2 / 조건 바꾸기</p><p class="gm-title">조건이 달라지면 잔고도 달라집니다</p><p class="gm-text">물가나 월급 같은 조건을 바꾸면, 잔고가 은퇴 전까지 0원 아래로 내려가지 않는지 다시 계산합니다.</p><div class="gm-slider"><i></i></div></div>
+          <svg class="gm-figure" viewBox="0 0 460 250" role="img" aria-label="조건을 바꾸자 잔고 선이 0원 아래로 내려가는 예시"><path class="gm-grid" d="M0 50H460M0 100H460M0 150H460"/><path class="gm-zero" d="M0 180H460"/><text class="gm-label-t" x="455" y="172" text-anchor="end">0원</text><path class="gm-ghost" d="M0 140Q100 60 200 95T455 35"/><path class="gm-line" pathLength="1" d="M0 140Q100 60 200 130T300 180"/><path class="gm-line gm-neg" pathLength="1" d="M300 180Q365 220 455 235"/><circle class="gm-hit" cx="300" cy="180" r="6"/></svg>
+        </section>
+        <section class="gm-scene" aria-hidden="true">
+          <div class="gm-copy"><p class="gm-step">3 / 위험 지도</p><p class="gm-title">버티는 조건과 모자라는 조건 사이</p><p class="gm-text">두 조건을 함께 바꿔 본 결과를 색으로 칠했습니다. 빨간 선이 잔고 0원 경계, 검은 점이 지금 조건입니다.</p></div>
+          <svg class="gm-figure" viewBox="0 0 460 250" role="img" aria-label="파란 여유 영역과 빨간 부족 영역, 그 경계선과 현재 조건 점 예시"><rect class="gm-safe" width="460" height="250" rx="8"/><path class="gm-short" d="M230 0C200 100 340 140 150 250H452a8 8 0 0 0 8-8V8a8 8 0 0 0-8-8Z"/><path class="gm-boundary" pathLength="1" d="M230 0C200 100 340 140 150 250"/><text class="gm-area gm-area-safe" x="60" y="90">여유</text><text class="gm-area gm-area-short" x="345" y="195">부족</text><circle class="gm-now" cx="180" cy="120" r="6"/><text class="gm-label-t" x="180" y="146" text-anchor="middle">지금 조건</text></svg>
+        </section>
+      </div>
+      <div class="gm-controls">
+        <button type="button" class="gm-btn" id="gm-play">재생</button>
+        <input id="gm-seek" type="range" min="0" max="14.99" step="0.01" value="0" aria-label="설명 진행 위치">
+        <span class="gm-time" id="gm-time">0초 / 15초</span>
+        <button type="button" class="gm-btn gm-btn-sub" id="gm-reset">처음부터</button>
+      </div>
+      <p class="gm-note">설명용 그림입니다. 선과 색은 예시이며 계산 결과가 아닙니다.</p>
+    </figure>
+  </section>
+  <div id="global-error" class="alert error page-alert" role="alert" hidden></div>
+
+  <main>
+  <!-- 넓은 화면: 왼쪽(설계안·결과·조건) + 오른쪽(위험 지도)을 한 화면에. 좁은 화면은 위아래로 (D-057) -->
+  <div class="board" id="board">
+  <div class="board-side">
+  <nav class="plan-strip" aria-labelledby="plans-heading">
+    <div class="plan-header">
+      <h2 id="plans-heading" class="strip-title" tabindex="-1">시험할 설계안</h2>
+    </div>
+    <p class="plan-intro">내 집을 <strong>언제, 얼마짜리로</strong> 살지만 다른 세 가지 안입니다. 결혼·전세·출산·노후 계획은 셋 다 같습니다. (금액은 2026년 돈 가치 기준)</p>
+    <div id="plan-cards" class="plan-tabs" role="radiogroup" aria-labelledby="plans-heading"></div>
+    <p id="plan-detail" class="plan-detail" aria-live="polite"></p>
+  </nav>
+
+  <div class="workspace" id="workbench">
+    <section class="result-panel" id="result-panel" aria-labelledby="result-heading" aria-busy="true">
+      <p class="masthead-meta" id="engine-status" role="status" aria-live="polite"><span class="local-dot" aria-hidden="true"></span>계산기 준비 중…</p>
+      <p id="result-state" class="status-tag">준비 중</p>
+      <h2 id="result-heading" class="headline" tabindex="-1">계산기를 준비하고 있습니다.</h2>
+      <div id="results" hidden>
+        <div id="engine-warning" class="alert error" role="alert" hidden></div>
+        <dl class="metrics">
+          <div><dt>은퇴 전, 잔고가 가장 적을 때</dt><dd id="min-cash" class="metric-value"></dd><dd id="min-month" class="metric-detail"></dd></div>
+        </dl>
+        <details class="result-explanation">
+          <summary>결과 자세히</summary>
+          <section id="verdict" class="verdict" aria-label="판정 기준"><span class="verdict-symbol" aria-hidden="true"></span><p><strong id="verdict-label"></strong> <span id="criterion"></span></p></section>
+          <dl class="metrics result-details">
+            <div><dt>잔고가 처음 0원 아래로 가는 달</dt><dd id="first-month" class="metric-value"></dd><dd id="first-cause" class="metric-detail"></dd></div>
+            <div><dt id="margin-label">조건 변화가 시작된 뒤 가장 적을 때</dt><dd id="margin-value" class="metric-value"></dd><dd id="margin-note" class="metric-detail"></dd></div>
+          </dl>
+          <p class="cause-note" id="cause-note" hidden></p>
+          <p id="spread-note" class="spread-note" hidden></p>
+          <p class="scope-note">여러 조건을 시험한 비교 비율이며 실제 발생 확률은 아닙니다.</p>
+          <ul id="plan-comparison" class="plan-comparison"></ul>
+        </details>
+      </div>
+    </section>
+    <details class="input-panel">
+      <summary>조건 바꾸기</summary>
+      <div class="panel-title"><button id="reset" type="button" class="text-button" disabled>기본값으로</button></div>
+      <form id="condition-form" novalidate>
+        <fieldset id="inputs-fieldset" disabled>
+          <legend class="sr-only">바꿔 볼 수 있는 조건 여덟 가지</legend>
+          <div id="inputs" class="input-groups"></div>
+        </fieldset>
+      </form>
+    </details>
+    <p id="condition-summary" class="condition-summary" aria-live="polite"></p>
+    <p id="form-status" class="form-status" role="status" aria-live="polite">계산기를 준비하는 중입니다. 처음 한 번은 몇 초 걸립니다.</p>
+  </div>
+  </div>
+
+  <section class="hero" id="risk-map" aria-label="위험 지도">
+    <p id="mini-result" class="mini-result" aria-hidden="true" hidden></p>
+    <figure class="atlas" id="atlas">
+      <figcaption class="atlas-head">
+        <h2 id="atlas-title" class="atlas-title"></h2>
+        <p id="atlas-source" class="atlas-source"></p>
+        <p id="atlas-plan-warning" class="atlas-plan-warning" role="note" hidden></p>
+        <div class="atlas-actions">
+          <button id="live-redraw" type="button" class="live-button" disabled>지금 조건으로 다시 그리기</button>
+          <button id="live-back" type="button" class="text-button" hidden>원래 지도로</button>
+        </div>
+      </figcaption>
+      <div class="atlas-body">
+        <div class="axis-y-col" aria-hidden="true"><span id="y-high"></span><span id="y-label" class="axis-name"></span><span id="y-low"></span></div>
+        <div class="atlas-plot">
+          <svg id="atlas-svg" role="img" aria-describedby="atlas-reading"></svg>
+          <p class="atlas-hint" id="atlas-hint">지도의 아무 곳이나 누르면 그 위치의 두 조건으로 다시 계산합니다</p>
+        </div>
+        <div class="axis-x-row" aria-hidden="true"><span id="x-low"></span><span id="x-label" class="axis-name"></span><span id="x-high"></span></div>
+        <!-- 색 범례: 지도 바로 아래 색 막대 하나 (D-060) -->
+        <div class="atlas-scale">
+          <p id="legend-title" class="scale-title"><strong>색 = 2027년 1월부터 은퇴 전까지, 통장 잔고가 가장 적을 때의 금액.</strong> 빨강이 진할수록 더 많이 모자라고, 파랑이 진할수록 여유가 큽니다.</p>
+          <ul id="atlas-legend" class="scale-bar" aria-labelledby="legend-title"></ul>
+          <div id="scale-ticks" class="scale-ticks" aria-hidden="true"></div>
+          <div class="scale-ends" aria-hidden="true"><span>← 더 많이 모자람</span><span>더 여유 →</span></div>
+          <p class="scale-lines"><span class="line-key line-red" aria-hidden="true"></span>빨간 선 = 잔고 0원 경계 <span class="line-key line-gray" aria-hidden="true"></span>회색 선 = 색 단계가 바뀌는 경계</p>
+        </div>
+      </div>
+      <p id="atlas-reading" class="atlas-reading" aria-live="polite"></p>
+      <div id="map-tabs" class="map-tabs" role="tablist" aria-label="지도 고르기"></div>
+    </figure>
+  </section>
+  </div>
+
+  <div class="chart-wrap">
+    <details class="chart-section"><summary>잔고 흐름 보기</summary>
+      <div class="chart-title"><div><h2 id="chart-heading">매달 말 통장 잔고</h2><p id="chart-scope"></p></div><div class="segmented" role="group" aria-label="차트 표시 기간"><button type="button" data-period="work" aria-pressed="true">은퇴 전</button><button type="button" data-period="all" aria-pressed="false">95세까지</button></div></div>
+      <div id="cash-chart" class="cash-chart"></div>
+      <div class="month-inspector"><label for="inspect-month">월별 수치 <output id="inspected-month" for="inspect-month"></output></label><input type="range" id="inspect-month" min="0" max="0" value="0" step="1" aria-label="차트에서 확인할 월"><p id="inspected-value" class="inspected-value" aria-live="polite"></p></div>
+      <div class="event-jump"><span>사건으로 이동</span><div id="chart-events" class="chart-events" aria-label="표시 기간의 주요 사건"></div></div>
+      <details class="audit-details"><summary>계산에 실제로 쓴 값</summary><dl id="applied-values" class="applied-values"></dl></details>
+    </details>
+  </div>
+
+  <section class="evidence" id="ai-evidence" aria-label="AI로 찾은 결과">
+    <h2>AI 검증 근거</h2>
+    <p class="caption" id="ai-overview"></p>
+    <details class="evidence-details">
+      <summary>위험 조합과 비교 차트 보기</summary>
+    <div class="near-col">
+      <h2 id="near-heading">권고안 B가 바닥나는 가까운 조합 5개</h2>
+      <p class="caption">기본 가정에서 가장 조금만 바꿔도 통장이 바닥나는 조합을 1위부터 5위까지 보여 줍니다.</p>
+      <p id="near-common" class="near-common" hidden></p>
+      <ol id="nearest" class="nearest" aria-labelledby="near-heading"></ol>
+    </div>
+    <div class="ai-col">
+      <div class="ai-head">
+        <div><h2 id="ai-heading">AI가 위험한 조합을 얼마나 정확히 찾았나</h2><p class="caption" id="ai-caption"></p></div>
+        <div id="ai-metrics" class="segmented ai-metrics" role="group" aria-label="비교 지표"></div>
+      </div>
+      <div id="ai-chart" class="ai-chart" role="img" aria-labelledby="ai-heading"></div>
+      <p id="ai-worse" class="ai-worse"></p>
+    </div>
+    </details>
+  </section>
+
+  <details class="reading">
+    <summary>용어와 판정 기준</summary>
+    <dl id="reading" class="reading-list"></dl>
+  </details>
+  </main>
+
+  <footer class="page-footer">
+    <p id="notice"></p>
+    <p>가상 고객이며 개인정보를 모으지 않고, 입력값은 저장되지 않습니다.</p>
+    <details class="dev-details">
+      <summary>개발 정보</summary>
+      <p id="build-info"></p>
+      <p id="engine-timing"></p>
+      <p><a href="./check.html">이 화면의 계산이 원래 계산 프로그램과 같은지 대조 보기</a></p>
+    </details>
+  </footer>
+  <noscript><p class="alert error">이 화면은 JavaScript가 필요합니다.</p></noscript>
+  <script>
+    // 화면 스크립트(app.mjs)가 아예 시작하지 못하면(옛 캐시·파일 누락 등) '준비 중'에 멈춰 보이므로 안내한다.
+    setTimeout(function () {
+      if (document.body.dataset.started) return;
+      var status = document.getElementById('engine-status');
+      var alert = document.getElementById('global-error');
+      status.lastChild.textContent = '화면을 불러오지 못했습니다';
+      alert.textContent = '화면 스크립트가 시작되지 않았습니다. 강력 새로고침(Windows: Ctrl+F5, Mac: Cmd+Shift+R)을 해 보시고, 그래도 같으면 다른 브라우저(Chrome·Edge)로 열어 주세요.';
+      alert.hidden = false;
+    }, 8000);
+  </script>
+</body>
+</html>

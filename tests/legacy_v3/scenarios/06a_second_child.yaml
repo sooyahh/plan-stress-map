@@ -1,0 +1,6 @@
+name: 가족 변화 A - 둘째 출산
+description: 2033년 둘째 출산, 초기비용·12개월 휴직 동일 적용
+base_scenario: 02_base_proposal
+overrides:
+  life_events:
+    child: {count: 2, birth_years: [2030, 2033]}

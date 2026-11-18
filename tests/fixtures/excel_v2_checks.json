@@ -1,0 +1,420 @@
+{
+ "meta": {
+  "source": "excel/afpk_excel_v2_20261026.xlsx",
+  "sha256": "5f2cdfe135f6f3122cf34e9e4bee94d9f9866cfd92cfa956ecd17a60c0d8c5a9",
+  "extractor_version": 1,
+  "values": "엑셀이 저장한 계산값(data_only). 반올림하지 않음"
+ },
+ "checks": [
+  {
+   "no": 1,
+   "item": "[구조] 기초 총자산",
+   "location": "입력 기초 재무상태표",
+   "method": "500+2,000+500+2,000+2,000+400+1,200 (만 원)",
+   "hand_value": 86000000,
+   "model_value": 86000000,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 2,
+   "item": "[구조] 기초 순자산",
+   "location": "입력",
+   "method": "8,600만 − 신용대출 1,000만",
+   "hand_value": 76000000,
+   "model_value": 76000000,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 3,
+   "item": "[구조] 신용대출 최초 월 원리금",
+   "location": "신용대출_월별!E8",
+   "method": "PMT(6%/12, 36, −1,000만) 반올림",
+   "hand_value": 304219,
+   "model_value": 304219,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 4,
+   "item": "[현실] 11월 이자 (1회차)",
+   "location": "신용대출_월별!D8",
+   "method": "1,000만 × 0.5%",
+   "hand_value": 50000,
+   "model_value": 50000,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 5,
+   "item": "[구조] 11월 말 잔액",
+   "location": "신용대출_월별!J8",
+   "method": "1,000만 − (304,219 − 50,000)",
+   "hand_value": 9745781,
+   "model_value": 9745781,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 6,
+   "item": "[현실] 12월 이자 (2회차)",
+   "location": "신용대출_월별!D9",
+   "method": "9,745,781 × 0.5% = 48,728.9",
+   "hand_value": 48729,
+   "model_value": 48729,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 7,
+   "item": "[구조] 12월 정기 원금",
+   "location": "신용대출_월별!F9",
+   "method": "304,219 − 48,729 (제안안: 12월 말 잔액 약 949.0만)",
+   "hand_value": 255490,
+   "model_value": 255490,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 8,
+   "item": "[구조] 12월 전액상환 원금",
+   "location": "신용대출_월별!G9",
+   "method": "9,745,781 − 255,490 = 9,490,291",
+   "hand_value": 9490291,
+   "model_value": 9490291,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 9,
+   "item": "[현실] 12월 납부 총액",
+   "location": "신용대출_월별!I9",
+   "method": "9,745,781 + 48,729",
+   "hand_value": 9794510,
+   "model_value": 9794510,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 10,
+   "item": "[현실] 신용대출 총 이자비용",
+   "location": "신용대출_월별!D44",
+   "method": "50,000 + 48,729",
+   "hand_value": 98729,
+   "model_value": 98729,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 11,
+   "item": "[구조] 원금 상환 합계 = 대출 잔액",
+   "location": "신용대출_월별!F44+G44",
+   "method": "전액",
+   "hand_value": 10000000,
+   "model_value": 10000000,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 12,
+   "item": "[현실] 정기예금 A 만기 이자",
+   "location": "예금보험!I7",
+   "method": "1,000만 × 2% × 12/12",
+   "hand_value": 200000,
+   "model_value": 200000,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 13,
+   "item": "[현실] 정기예금 B 12/31 중도해지 수령액",
+   "location": "예금보험!C17",
+   "method": "1,000만 + 1,000만×0.5%×5/12",
+   "hand_value": 10020833,
+   "model_value": 10020833,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 14,
+   "item": "[구조] 10월 순현금흐름",
+   "location": "월별CF_2026말!C25",
+   "method": "380 − (140+50+10+15+35) 만 원 = 130만 (대출 첫 상환은 11월)",
+   "hand_value": 1300000,
+   "model_value": 1300000,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 15,
+   "item": "[구조] 11월 순현금흐름",
+   "location": "월별CF_2026말!D25",
+   "method": "380+400 − (215+20+30.4219) 만 원 (제안안 11~12월 저축 114.6만 + 환급 400만)",
+   "hand_value": 5145781,
+   "model_value": 5145781,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 16,
+   "item": "[구조] 11월 말 현금 ①",
+   "location": "월별CF_2026말!C36",
+   "method": "500 + 130 + 514.5781 만 원",
+   "hand_value": 11445781,
+   "model_value": 11445781,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 17,
+   "item": "[구조] 12월 만기 전 사용가능 ②",
+   "location": "월별CF_2026말!C37",
+   "method": "11,445,781 + 380만 − 235만",
+   "hand_value": 12895781,
+   "model_value": 12895781,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 18,
+   "item": "[현실] 예금 A 수령 직후 ③",
+   "location": "월별CF_2026말!C38",
+   "method": "12,895,781 + 1,020만",
+   "hand_value": 23095781,
+   "model_value": 23095781,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 19,
+   "item": "[현실] 2026년 말 현금 ④",
+   "location": "월별CF_2026말!C39",
+   "method": "23,095,781 − 9,794,510",
+   "hand_value": 13301271,
+   "model_value": 13301271,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 20,
+   "item": "[구조] 비상자금 목표(전액상환안)",
+   "location": "월별CF_2026말!C45",
+   "method": "(140+50+10+15)만 × 6, 대출상환 0",
+   "hand_value": 12900000,
+   "model_value": 12900000,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 21,
+   "item": "[구조] 연도별CF 2026 기말현금 = 월별CF",
+   "location": "연도별CF 2026",
+   "method": "차이 0",
+   "hand_value": 0,
+   "model_value": 0,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 22,
+   "item": "[현실] 연도별CF 2026 이자비용",
+   "location": "연도별CF 2026",
+   "method": "신용대출 11·12월 이자",
+   "hand_value": 98729,
+   "model_value": 98729,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 23,
+   "item": "[구조] 2026년 말 신용대출 잔액",
+   "location": "부채_연도별!E6",
+   "method": "완제",
+   "hand_value": 0,
+   "model_value": 0,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 24,
+   "item": "[구조] 2027년 본인 근로 실수령",
+   "location": "연도별CF 2027",
+   "method": "12 × 380만 × 1.02",
+   "hand_value": 46512000,
+   "model_value": 46512000,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 25,
+   "item": "[현실] 2027년 예금 B 원금+이자",
+   "location": "연도별CF 2027",
+   "method": "1,000만 + 20만 (2027년 1회만)",
+   "hand_value": 10200000,
+   "model_value": 10200000,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 26,
+   "item": "[구조] 2028년 합산 월 실수령",
+   "location": "연도별CF 2028",
+   "method": "380×1.02² + 250 = 645.352만 (제안안 약 645.4만)",
+   "hand_value": 6453520,
+   "model_value": 6453520,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 27,
+   "item": "[구조] 결혼 후 월 생활비(현재가치)",
+   "location": "연도별CF 2028",
+   "method": "230+50+10+15+15 = 320만 (회의록 7)",
+   "hand_value": 3200000,
+   "model_value": 3200000,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 28,
+   "item": "[구조] 전세 후 월 생활비(현재가치)",
+   "location": "연도별CF 2029",
+   "method": "(320−50−10+10)만 = 270만 (회의록 7)",
+   "hand_value": 2700000,
+   "model_value": 2700000,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 29,
+   "item": "[현실] 2029년 전세대출 이자",
+   "location": "부채_연도별 2029",
+   "method": "1.5억 × 4.5%",
+   "hand_value": 6750000,
+   "model_value": 6750000,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 30,
+   "item": "[구조] 2030년 육아휴직 소득감소",
+   "location": "연도별CF 2030",
+   "method": "−100만 × 12",
+   "hand_value": -12000000,
+   "model_value": -12000000,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 31,
+   "item": "[구조] 2030년 자녀비용(0세)",
+   "location": "연도별CF 2030",
+   "method": "(480+240)만 × 1.02⁴",
+   "hand_value": 7793512,
+   "model_value": 7793512,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 32,
+   "item": "[구조] 2049년 자녀비용(19세, 대학)",
+   "location": "연도별CF 2049",
+   "method": "(600+800)만 × 1.02²³",
+   "hand_value": 22076590,
+   "model_value": 22076590,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 33,
+   "item": "[구조] 2027년 DC 회사부담금",
+   "location": "연도별CF 2027",
+   "method": "5,600만 × 1.02 / 12",
+   "hand_value": 4760000,
+   "model_value": 4760000,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 34,
+   "item": "[현실] 2026년 말 연금자산",
+   "location": "연도별CF 2026",
+   "method": "DC 1,200만 + 개인연금 40만 + DC 3개월분 + 3%×3/12 운용",
+   "hand_value": 13662542,
+   "model_value": 13662542,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 35,
+   "item": "[구조] 주택 매입가",
+   "location": "입력 주택매입가",
+   "method": "4억 × 1.02⁸",
+   "hand_value": 468663752,
+   "model_value": 468663752,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 36,
+   "item": "[현실] 주담대 월 원리금",
+   "location": "부채_연도별 2034",
+   "method": "PMT(4.5%/12, 360, −매입가×60%)",
+   "hand_value": 1424790,
+   "model_value": 1424790,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 37,
+   "item": "[현실] 주담대 1년차 이자",
+   "location": "부채_연도별 2034",
+   "method": "CUMIPMT 1~12회차",
+   "hand_value": 12561118,
+   "model_value": 12561118,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 38,
+   "item": "[구조] 2027년 세액공제 가능액(참고)",
+   "location": "연도별CF 2027",
+   "method": "개인연금 40만×12% + 월세 600만×15%",
+   "hand_value": 948000,
+   "model_value": 948000,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 39,
+   "item": "[구조] 전 기간 현금 항등식 차이",
+   "location": "연도별CF 검산열",
+   "method": "기초+유입−유출−기말 = 0",
+   "hand_value": 0,
+   "model_value": 5.960464477539063e-08,
+   "diff": 5.960464477539063e-08,
+   "result": "OK"
+  },
+  {
+   "no": 40,
+   "item": "[구조] 전세대출 실행 = 상환",
+   "location": "부채_연도별 마지막 행",
+   "method": "잔액 0",
+   "hand_value": 0,
+   "model_value": 0,
+   "diff": 0,
+   "result": "OK"
+  },
+  {
+   "no": 41,
+   "item": "[구조] 주담대 30년 후 잔액",
+   "location": "부채_연도별 2063",
+   "method": "0",
+   "hand_value": 0,
+   "model_value": 0,
+   "diff": 0,
+   "result": "OK"
+  }
+ ]
+}

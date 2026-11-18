@@ -1,0 +1,10 @@
+# 제출 원본 실행 목록 (DECISIONS D-034). 결과 웹은 여기 적힌 실행 폴더의 결과만 읽는다.
+# AI를 다시 실행하면 폴더 이름만 바꾸고 `python -m app.engine_api.build_static`으로 app/static-data/를 다시 만든다.
+# 생성기는 각 폴더의 base.yaml·stress_space.yaml 해시가 지금 파일과 같은지 확인하고, 다르면 멈춘다.
+version: 1
+runs:
+  stress_map: runs/20261108_164959_ai_stress_map   # 1단계: 같은 2,000조합 × 대안 A·권고 B·대안 C, 깨진 이유, 안끼리 짝 비교
+  active: runs/20261108_165138_ai_active           # 2단계: 붕괴 지도(엔진 격자)·변수 중요도·대리모형 경계 일치율
+  rules: runs/20261108_165534_ai_rules             # 3단계: 한 가지씩 임계값·가장 가까운 붕괴 조건·점검 규칙
+  compare: runs/20261108_165716_ai_compare         # 4단계: 같은 엔진 호출 예산 비교(무작위·LHS·능동 + 한 가지씩)
+  plan_maps: runs/20261112_111940_ai_plan_maps     # 세 안 각각의 붕괴 지도(active와 같은 축·칸, 권고안 B는 active와 2,190칸 일치) [D-059]

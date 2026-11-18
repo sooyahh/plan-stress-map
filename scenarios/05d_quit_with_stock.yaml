@@ -1,0 +1,5 @@
+name: 불리한 상황 D - 퇴사 후 재취업 + 스톡 행사 계획
+description: 05b(2028-01 퇴사)에 스톡 2,000주 행사(2029-01)·판매 2032 계획을 더함. 공백 시작이 행사 월보다 앞서 권리 소멸 [D-014]. 엑셀 시나리오비교 ⑦ [D-024]
+base_scenario: 05b_quit_reemploy
+overrides:
+  stock_option: {exercise_shares: 2_000, sale_year: 2032}

@@ -1,0 +1,8 @@
+name: 기본 제안
+description: 저축성보험 해지(2026-11) / 신용대출 12월 500만 추가상환(12/31 만기 정기예금 A 자금, 34회 재산정·2029-10 완납) / 개인연금 월 20만. 2026-11-03 엑셀 v3에서 전액상환 시 연말 6개월 비상자금이 89.9만 부족해 일부상환으로 전환 [D-037, 엑셀 상환방식 2]. 이전(D-017)은 12월 잔액 전액상환
+overrides:
+  plan:
+    cancel_savings_policy: true
+    cancel_month: 2026-11
+    loan_prepayment: {amount: 5_000_000, month: 2026-12}
+    personal_pension_monthly: 200_000

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>조건 시험 · 계획 붕괴 지도</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="./condition.css">
+  <script type="module" src="./src/condition.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#result-heading">계산 결과로 이동</a>
+  <header class="masthead">
+    <h1 class="wordmark"><a href="./condition.html">계획 붕괴 지도</a> <span>조건 시험</span></h1>
+    <nav class="masthead-nav" aria-label="도구 이동"><a class="header-link" href="./index.html">결과 웹</a><a class="header-link is-current" href="./condition.html" aria-current="page">조건 시험</a><span class="masthead-meta"><span class="local-dot" aria-hidden="true"></span>이 컴퓨터의 엔진으로 계산 · 프로토타입</span></nav>
+  </header>
+  <div id="global-error" class="alert error page-alert" role="alert" hidden></div>
+  <main class="workspace">
+    <aside class="input-panel" aria-labelledby="input-heading">
+      <h2 id="input-heading">조건 바꾸기</h2>
+      <section class="scenario" aria-label="고정 시나리오"><p><span class="scenario-code">02</span> <strong id="scenario-name">기본 제안</strong></p><p id="scenario-description">카탈로그를 불러오는 중입니다.</p></section>
+      <p class="panel-lead">시험 범위는 모두 출처 확인 전의 팀 임시값입니다.</p>
+      <form id="condition-form" novalidate>
+        <fieldset id="inputs-fieldset" disabled>
+          <legend class="sr-only">02 기본 제안의 여덟 가지 시험 입력</legend>
+          <div id="inputs" class="input-groups"></div>
+          <button id="calculate" type="submit" class="primary"><span>다시 계산</span></button>
+        </fieldset>
+        <p id="form-status" class="form-status" role="status" aria-live="polite">입력 카탈로그를 불러오는 중입니다.</p>
+      </form>
+    </aside>
+    <section class="result-panel" id="result-panel" aria-labelledby="result-heading" aria-busy="false">
+      <p id="result-state" class="status-tag">계산 전</p>
+      <h2 id="result-heading" class="headline" tabindex="-1">조건을 정하고 다시 계산을 누르면 결과가 여기에 나옵니다.</h2>
+      <p id="result-caption" class="result-caption">입력한 가정과 기본 제안의 나머지 가정으로 은퇴 전 월말 현금을 계산합니다.</p>
+      <div id="empty-state" class="empty-state" aria-hidden="true"><svg viewBox="0 0 600 160"><path d="M0 130H600" class="empty-axis"/><path d="M0 118L60 112L95 96L120 120L250 92L270 108L420 70L520 40L600 18" class="empty-line"/></svg></div>
+      <div id="results" hidden>
+        <div id="stale-notice" class="alert subtle" role="status" hidden>입력이 바뀌었습니다. 아래는 마지막 계산 결과입니다. 새 조건은 다시 계산해 주세요.</div>
+        <div id="engine-warning" class="alert error" role="alert" hidden></div>
+        <section id="verdict" class="verdict" aria-label="현금 부족 판정"><span id="verdict-symbol" class="verdict-symbol" aria-hidden="true"></span><p><strong id="verdict-label"></strong> <span id="criterion"></span></p></section>
+        <dl class="metrics">
+          <div><dt>은퇴 전 최저 현금</dt><dd id="min-cash" class="metric-value"></dd><dd id="min-month" class="metric-detail"></dd></div>
+          <div><dt>처음 현금이 부족한 달</dt><dd id="first-month" class="metric-value"></dd><dd id="first-cause" class="metric-detail"></dd></div>
+        </dl>
+        <p id="cause-note" class="cause-note" hidden></p>
+        <section class="chart-section" aria-labelledby="chart-heading">
+          <div class="chart-title"><div><h3 id="chart-heading">월말 통장 현금</h3><p id="chart-scope"></p></div><div class="segmented" role="group" aria-label="차트 표시 기간"><button type="button" data-period="work" aria-pressed="true">은퇴 전</button><button type="button" data-period="all" aria-pressed="false">95세까지</button></div></div>
+          <div id="cash-chart" class="cash-chart"></div>
+          <div class="month-inspector"><label for="inspect-month">월별 수치 <output id="inspected-month" for="inspect-month"></output></label><input type="range" id="inspect-month" min="0" max="0" value="0" step="1" aria-label="차트에서 확인할 월"><p id="inspected-value" class="inspected-value" aria-live="polite"></p></div>
+          <div class="event-jump"><span>사건으로 이동</span><div id="chart-events" class="chart-events" aria-label="표시 기간의 주요 사건"></div></div>
+        </section>
+        <p id="margin-note" class="margin-note"></p>
+        <p class="scope-note">이 판정은 비상자금 목표 충족이나 은퇴 이후의 충분성을 보장하지 않습니다.</p>
+        <details class="audit-details"><summary>엔진에 실제로 적용된 값</summary><p class="detail-intro">환산은 서버가 합니다. 고객 소득 증가율 = 실질 소득 차이 + 물가. 교육비·배우자 소득 증가율도 물가와 기본 간격을 유지하며 움직입니다.</p><dl id="applied-values" class="applied-values"></dl></details>
+        <details class="audit-details"><summary>계산 입력과 버전</summary><dl id="request-values" class="applied-values"></dl><dl id="metadata" class="metadata"></dl></details>
+      </div>
+    </section>
+  </main>
+  <footer class="page-footer"><p id="notice">이 도구는 시험 가정에 대한 모의 계산입니다. 미래 예측·금융상품 권유·실행 권고가 아닙니다.</p><p>가상 고객 · 개인정보 수집 없음 · 값은 저장되지 않습니다.</p></footer>
+  <noscript><p class="alert error">이 화면은 JavaScript가 필요합니다. 로컬 Python 서버 주소로 열고 JavaScript를 허용해 주세요.</p></noscript>
+</body>
+</html>

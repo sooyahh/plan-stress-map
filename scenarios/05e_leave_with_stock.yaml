@@ -1,0 +1,5 @@
+name: 불리한 상황 E - 휴직·무급 + 스톡 행사·판매 지연
+description: 05a(2028-01 휴직 6개월)에 스톡 2,000주 행사(2029-01)와 판매 2032 지연을 더함 (02 대비 변경 3가지 - 공백, 주식 보유, 판매 지연). 엑셀 시나리오비교 ⑧ "불리한 상황" [D-010, D-024]
+base_scenario: 05a_leave_unpaid
+overrides:
+  stock_option: {exercise_shares: 2_000, sale_year: 2032}

@@ -1,0 +1,6 @@
+name: 대안 C - 연금 월 30만 (부부 모두)
+description: 기본 제안에서 개인연금을 고객·배우자 모두 월 30만으로. 엑셀 시나리오비교 ⑪ [D-024]
+base_scenario: 02_base_proposal
+overrides:
+  plan: {personal_pension_monthly: 300_000}
+  post_marriage: {personal_pension_each: 300_000}

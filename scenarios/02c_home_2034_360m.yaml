@@ -1,0 +1,6 @@
+name: 대안 C - 2034년 3.6억 매입
+description: 최종안 대안 C. 권고(02)와 같고 자가를 2034-01에 2026년 구매력 3.6억으로 매입. 최종안 표상 거래 직후 안전자금 외 약 992만 여유 [D-041]
+base_scenario: 02_base_proposal
+overrides:
+  life_events:
+    home_purchase: {year: 2034, price_present_value: 360_000_000}

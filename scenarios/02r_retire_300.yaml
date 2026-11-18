@@ -1,0 +1,6 @@
+name: 권고 B + 노후 기본생활비 300만
+description: 권고안 B(02)에서 노후 기본생활비만 월 290만 → 300만(2026년 구매력, base.yaml 고객 희망값)으로 바꾼 비교용. 나머지 가정은 02와 같음 (2026-11-08 사용자 요청)
+base_scenario: 02_base_proposal
+overrides:
+  life_events:
+    retirement: {couple_monthly_spending_present_value: 3_000_000}

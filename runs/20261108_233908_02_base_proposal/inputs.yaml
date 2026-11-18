@@ -1,0 +1,322 @@
+grid_label: {}
+meta:
+  version: v3-final
+  source: docs/팀원설계안/20261107_1948_AFPK_재무설계_최종안.docx
+  calc_rules: final_2611
+  status: proposed
+  start: 2026-10
+  base_month_flow: false
+  end_age: 95
+client:
+  birth_year: 1994
+  age_at_start: 32
+  occupation: 스타트업 사업운영 매니저 3년차
+  risk_profile: 안정형
+  retirement_age: 65
+income:
+  client_net_monthly: 3800000
+  client_gross_annual: 56000000
+spending_monthly:
+  rent: 500000
+  maintenance: 100000
+  food: 450000
+  telecom: 50000
+  car_transport: 250000
+  hobby: 150000
+  events_misc: 500000
+  insurance: 450000
+assets:
+  deposit_demand: 5000000
+  deposit_a:
+    amount: 10000000
+    maturity: 2026-12
+    term_months: 12
+    rate_after_tax: 0.02
+    early_termination_rate: 0.005
+  deposit_b:
+    amount: 10000000
+    maturity: 2027-06
+    term_months: 12
+    rate_after_tax: 0.02
+    early_termination_rate: 0.005
+  stocks_domestic: 5000000
+  rent_deposit: 20000000
+  car_value: 20000000
+  insurance_surrender_value: 6600000
+  dc_pension_balance: 12000000
+liabilities:
+  credit_loan:
+    balance: 10000000
+    annual_rate: 0.06
+    remaining_months: 36
+    method: annuity
+    prepayment_fee: 0
+insurance:
+  protection:
+    medical_indemnity: 30000
+    health: 80000
+    accident: 25000
+    driver: 15000
+  savings_policy:
+    monthly_premium: 300000
+    paid_to_date: 6600000
+    surrender_value: 6600000
+    refund_at_cancel: 10861217
+  term_life:
+    monthly: 50000
+    start: 2030-01
+    end: 2059-12
+pension:
+  personal_pension_monthly: 0
+  dc_employer_rate: 0.08333333333333333
+  dc_return: 0.03
+  withdrawal_tax_rate: 0.044
+  public:
+    include: true
+    client_monthly_present_value: 1000000
+    spouse_monthly_present_value: 1800000
+    start_age: 65
+    client_start: 2059-01
+    spouse_start: 2059-07
+  tax:
+    pension_income_deduction:
+    - - 3500000
+      - 0
+      - 1.0
+    - - 7000000
+      - 3500000
+      - 0.4
+    - - 14000000
+      - 4900000
+      - 0.2
+    - - null
+      - 6300000
+      - 0.1
+    pension_income_deduction_cap: 9000000
+    basic_deduction: 1500000
+    elderly_age: 70
+    elderly_deduction: 1000000
+    income_tax_brackets:
+    - - 14000000
+      - 0.06
+    - - 50000000
+      - 0.15
+    - - 88000000
+      - 0.24
+    - - 150000000
+      - 0.35
+    - - 300000000
+      - 0.38
+    - - 500000000
+      - 0.4
+    - - 1000000000
+      - 0.42
+    - - null
+      - 0.45
+    local_tax_rate: 0.1
+    private_rates:
+    - - 0
+      - 0.055
+    - - 70
+      - 0.044
+    - - 80
+      - 0.033
+    separate_threshold: 15000000
+    separate_rate: 0.165
+    retirement_tax_rate: 0.036002
+    retirement_ratios:
+    - - 1
+      - 0.7
+    - - 11
+      - 0.6
+    - - 21
+      - 0.5
+    withdrawal_limit_start_year: 2059
+    withdrawal_limit_years: 10
+    withdrawal_limit_factor: 1.2
+life_events:
+  marriage:
+    year: 2028
+    client_cost: 12000000
+    spouse_cost: 10000000
+  spouse:
+    birth_year: 1994
+    retire_month: 2054-06
+    pay_steps:
+      start_step: 6
+      max_step: 31
+      table:
+        1: 2317100
+        2: 2367900
+        3: 2423800
+        4: 2485200
+        5: 2567100
+        6: 2682600
+        7: 2798700
+        8: 2915800
+        9: 3027100
+        10: 3133300
+        11: 3233400
+        12: 3331900
+        13: 3425300
+        14: 3514500
+        15: 3599900
+        16: 3680600
+        17: 3758100
+        18: 3832100
+        19: 3902000
+        20: 3968400
+        21: 4031800
+        22: 4091600
+        23: 4149600
+        24: 4204500
+        25: 4256500
+        26: 4306500
+        27: 4348700
+        28: 4388000
+        29: 4426100
+        30: 4462400
+        31: 4496500
+    net_monthly_at_marriage: 2500000
+    gross_annual_at_marriage: 35000000
+    cash_before_marriage: 30000000
+    job: 7급 공무원
+  jeonse:
+    year: 2029
+    deposit: 240000000
+    own_funds: 75000000
+    loan: 165000000
+    loan_rate: 0.045
+    moving_reserve: 2000000
+    moving_cost_cash: 2000000
+  child:
+    count: 2
+    birth_years:
+    - 2030
+    - 2033
+    initial_cost: 5000000
+    initial_cost_inflate: true
+    tuition_months:
+    - 1
+    spouse_parental_leave_months: 12
+    spouse_net_during_leave: 1500000
+  home_purchase:
+    year: 2035
+    price_present_value: 400000000
+    price_ratio: 1.0
+    mortgage_rate: 0.045
+    mortgage_years: 30
+    max_ltv: 0.6
+    acquisition_cost_rate: 0.015
+    maintenance_monthly: 200000
+  parent_support:
+    from_age: 40
+    monthly_present_value: 200000
+    end_year: 2058
+  retirement:
+    couple_monthly_spending_present_value: 2900000
+    maintenance_insurance_separate: true
+post_marriage:
+  household_spending_monthly: 3200000
+  rent_monthly: 500000
+  maintenance_monthly: 100000
+  protection_insurance_monthly: 300000
+  jeonse_maintenance_monthly: 100000
+  personal_pension_each: 200000
+child_costs_monthly:
+- ages:
+  - 0
+  - 6
+  living: 400000
+  education: 200000
+- ages:
+  - 7
+  - 12
+  living: 400000
+  education: 400000
+- ages:
+  - 13
+  - 15
+  living: 400000
+  education: 600000
+- ages:
+  - 16
+  - 18
+  living: 400000
+  education: 800000
+- ages:
+  - 19
+  - 22
+  living: 500000
+  education: 0
+  tuition_annual: 8000000
+stock_option:
+  grant: 2023-10
+  shares: 2000
+  strike: 10000
+  exercise_window:
+  - 2027-01
+  - 2029-12
+  lot_size: 100
+  fmv_at_exercise: 20000
+  tax_exempt_assumed: true
+  exercise_shares: 0
+  exercise_month: 2029-01
+  sale_year: 2029
+  sale_price: 30000
+  transaction_cost_rate: 0.005
+economy:
+  client_income_growth: 0.02
+  spouse_income_growth: 0.015
+  inflation: 0.02
+  education_inflation: 0.02
+  housing_growth: 0.02
+  deposit_return_after_tax: 0.02
+  invest_return_after_tax: 0.04
+  pension_return: 0.03
+  car_replacement:
+    every_years: 10
+    cost_present_value: 20000000
+    first_year: 2039
+    month: 12
+    last_age: 65
+    disposal_value: 0
+plan:
+  cancel_savings_policy: true
+  cancel_month: 2028-01
+  loan_prepayment:
+    amount: 5000000
+    month: 2027-06
+  emergency_fund_target: 0
+  emergency_fund_months: 6
+  retirement_fund_months: 12
+  personal_pension_monthly: 200000
+shocks:
+  income_gap:
+    who: client
+    start: null
+    months: 0
+    separation: false
+    reemployment_income_ratio: 1.0
+    extra_spending_monthly: 0
+    health_insurance_monthly: 0
+    severance_cash_out: 0
+  education_cost_multiplier: 1.0
+tax_credit:
+  as_cash_inflow: false
+  client_pension_rate: 0.12
+  spouse_pension_rate: 0.15
+  pension_limit_each: 6000000
+  rent_rate: 0.15
+  rent_limit: 10000000
+child_benefits:
+  include: false
+  parent_benefit_age0_annual: 12000000
+  parent_benefit_age1_annual: 6000000
+  child_allowance_annual: 1200000
+  child_allowance_last_age: 7
+sources:
+  1: https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7865&mi=2303
+  2: https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?bbsId=1028&mi=2201&nttSn=1353905
+  3: https://1350.moel.go.kr/rtmview.do?id=1000325208
+  4: https://j.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7875&mi=6439
